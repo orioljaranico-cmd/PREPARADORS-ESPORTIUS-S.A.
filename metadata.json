@@ -1,0 +1,6 @@
+{
+  "name": "PreparadorsEsportius S.A.",
+  "description": "Plataforma corporativa d'accessoris homologats per la FIA i preparació d'alta competició per a ral·li i motorsport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
