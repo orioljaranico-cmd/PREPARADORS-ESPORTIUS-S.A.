@@ -3,7 +3,7 @@ import { CATALOG_PART_2 } from './catalogPart2';
 import { CATALOG_PART_3 } from './catalogPart3';
 
 export type { CategoryId, VehicleId, ShippingInfo, ProductItem } from './catalogTypes';
-export { CATALOG_CATEGORIES, RALLY_VEHICLES } from './catalogTypes';
+export { CATALOG_CATEGORIES, RALLY_VEHICLES, UNIVERSAL_CATEGORY_IDS } from './catalogTypes';
 
 export interface BlogPost {
   id: string;

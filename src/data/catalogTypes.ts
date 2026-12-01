@@ -55,6 +55,7 @@ export interface ProductItem {
   fullDesc: string;
   compatibility: string[];
   vehicleIds: VehicleId[];
+  isUniversal?: boolean;
   priceEstimate: number;
   shipping: ShippingInfo;
   image: string;
@@ -68,6 +69,8 @@ export interface ProductItem {
   disciplines: string[];
   inStockParcAssistencia: boolean;
 }
+
+export const UNIVERSAL_CATEGORY_IDS: CategoryId[] = ['monos', 'sabates', 'cascs', 'extincio'];
 
 export const CATALOG_CATEGORIES: { id: CategoryId; label: string; shortDesc: string }[] = [
   { id: 'backets', label: 'Baquets & Seients', shortDesc: 'Seients monocasc FIA i guies específiques' },
@@ -97,5 +100,5 @@ export const RALLY_VEHICLES: { id: VehicleId; name: string; era: string }[] = [
   { id: 'mitsubishi-evo', name: 'Mitsubishi Lancer Evo (VI-X)', era: 'Gr.N / R4' },
   { id: 'toyota-yaris', name: 'Toyota GR Yaris (Rally2 / Cup)', era: 'Rally2 / N4' },
   { id: 'renault-clio', name: 'Renault Clio (Williams / Rally4-5)', era: 'Gr.A / Rally5' },
-  { id: 'universal', name: 'Universal FIA / Tots els equips', era: 'Pilot & Taller' },
+  { id: 'universal', name: 'Universal FIA (No depèn del cotxe)', era: 'Pilot & Seguretat' },
 ];

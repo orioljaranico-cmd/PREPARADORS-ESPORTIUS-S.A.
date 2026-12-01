@@ -16,6 +16,8 @@ import {
   FileDown
 } from 'lucide-react';
 import { generateFormPdf } from '../utils/pdfGenerator';
+import { TermsOfUseModal } from './TermsOfUseModal';
+import { PrivacyConfidentialityModal } from './PrivacyConfidentialityModal';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkajwbz';
 
@@ -50,6 +52,8 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
 
   // Update inquiry if prop changes
   React.useEffect(() => {
@@ -161,19 +165,19 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
   };
 
   return (
-    <section id="contacte" className="py-16 lg:py-20 bg-[#111215] text-[#F4F5F7] relative border-b border-[#2A2D36]">
+    <section id="contacte" className="py-16 lg:py-20 bg-[#F4F5F7] text-[#111215] relative border-b border-[#CBD2DC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1E24] border border-[#E10600] text-xs font-semibold text-[#E10600] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E4E7EC] border border-[#CBD2DC] text-xs font-semibold text-[#E10600] mb-3">
             <Mail className="w-3.5 h-3.5" />
             <span>Atenció Directa a Equips i Pilots</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#F4F5F7] uppercase">
+          <h2 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#111215] uppercase">
             Contacte & Serveis Operatius
           </h2>
-          <p className="text-[#9CA3AF] text-sm sm:text-base mt-2">
+          <p className="text-[#4B5563] text-sm sm:text-base mt-2">
             Posa't en contacte amb el nostre departament d'enginyeria per a comandes d'accessoris, consultes de reglamentació o preparació integral de xassís.
           </p>
         </div>
@@ -185,41 +189,41 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
           <div className="lg:col-span-5 space-y-6">
             
             {/* Headquarters Card */}
-            <div className="bg-[#1C1E24] p-6 rounded-2xl border border-[#2A2D36] space-y-6">
+            <div className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] space-y-6">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFD100] bg-[#111215] px-2 py-0.5 rounded border border-[#2A2D36]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#B45309] font-bold bg-[#F4F5F7] px-2 py-0.5 rounded border border-[#CBD2DC]">
                   Seu Central & Taller de Competició
                 </span>
-                <h3 className="text-xl font-bold font-heading text-[#F4F5F7] mt-2">
+                <h3 className="text-xl font-bold font-heading text-[#111215] mt-2">
                   PreparadorsEsportius S.A.
                 </h3>
-                <p className="text-xs text-[#9CA3AF] mt-1">
+                <p className="text-xs text-[#4B5563] mt-1">
                   Instal·lacions tècniques homologades per la FCA i RFEDA.
                 </p>
               </div>
 
               {/* Address */}
               <div className="flex items-start gap-3.5 text-sm">
-                <div className="p-2.5 bg-[#111215] border border-[#2A2D36] rounded-xl text-[#E10600] shrink-0 mt-0.5">
+                <div className="p-2.5 bg-[#F4F5F7] border border-[#CBD2DC] rounded-xl text-[#E10600] shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="flex-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] block mb-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] block mb-0.5">
                     Adreça Física d'Oficina i Taller
                   </span>
-                  <p className="text-[#F4F5F7] leading-snug">
+                  <p className="text-[#111215] leading-snug">
                     Carrer del Motorsport, Nau 14<br />
                     Polígon Industrial Circuit de Catalunya<br />
                     08160 Montmeló, Barcelona (Catalunya)
                   </p>
                   <button
                     onClick={handleCopyAddress}
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#FFD100] hover:underline transition-colors cursor-pointer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#B45309] font-semibold hover:underline transition-colors cursor-pointer"
                   >
                     {copiedAddress ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#FFD100]" />
-                        <span className="text-[#FFD100]">Adreça copiada al porta-retalls</span>
+                        <Check className="w-3.5 h-3.5 text-[#B45309]" />
+                        <span className="text-[#B45309]">Adreça copiada al porta-retalls</span>
                       </>
                     ) : (
                       <>
@@ -232,19 +236,19 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
               </div>
 
               {/* Phones */}
-              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#2A2D36]">
-                <div className="p-2.5 bg-[#111215] border border-[#2A2D36] rounded-xl text-[#FFD100] shrink-0 mt-0.5">
+              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#CBD2DC]">
+                <div className="p-2.5 bg-[#F4F5F7] border border-[#CBD2DC] rounded-xl text-[#B45309] shrink-0 mt-0.5">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] block mb-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] block mb-0.5">
                     Telèfons d'Atenció Tècnica
                   </span>
                   <div className="space-y-1">
-                    <p className="text-[#9CA3AF] font-mono text-xs sm:text-sm break-words">
-                      Centraleta Oficina: <strong className="text-[#F4F5F7]">+34 938 456 789</strong>
+                    <p className="text-[#4B5563] font-mono text-xs sm:text-sm break-words">
+                      Centraleta Oficina: <strong className="text-[#111215]">+34 938 456 789</strong>
                     </p>
-                    <p className="text-[#E10600] font-mono text-xs flex items-start gap-1.5">
+                    <p className="text-[#E10600] font-mono text-xs flex items-start gap-1.5 font-medium">
                       <span>Urgències Parc d'Assistència: +34 670 123 456 (24h en cursa)</span>
                     </p>
                   </div>
@@ -252,36 +256,36 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
               </div>
 
               {/* Email */}
-              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#2A2D36]">
-                <div className="p-2.5 bg-[#111215] border border-[#2A2D36] rounded-xl text-[#FFD100] shrink-0 mt-0.5">
+              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#CBD2DC]">
+                <div className="p-2.5 bg-[#F4F5F7] border border-[#CBD2DC] rounded-xl text-[#B45309] shrink-0 mt-0.5">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] block mb-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] block mb-0.5">
                     Correu Electrònic Corporatiu
                   </span>
-                  <p className="text-[#F4F5F7] text-xs sm:text-sm font-mono break-all">
+                  <p className="text-[#111215] text-xs sm:text-sm font-mono break-all">
                     contacte@preparadorsesportius.cat
                   </p>
-                  <p className="text-[#9CA3AF] text-xs font-mono mt-0.5 break-all">
+                  <p className="text-[#4B5563] text-xs font-mono mt-0.5 break-all">
                     homologacions@preparadorsesportius.cat
                   </p>
                 </div>
               </div>
 
               {/* Hours */}
-              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#2A2D36]">
-                <div className="p-2.5 bg-[#111215] border border-[#2A2D36] rounded-xl text-[#FFD100] shrink-0 mt-0.5">
+              <div className="flex items-start gap-3.5 text-sm pt-4 border-t border-[#CBD2DC]">
+                <div className="p-2.5 bg-[#F4F5F7] border border-[#CBD2DC] rounded-xl text-[#B45309] shrink-0 mt-0.5">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] block mb-0.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4B5563] block mb-0.5">
                     Horari de Treball
                   </span>
-                  <p className="text-[#F4F5F7] text-xs">
+                  <p className="text-[#111215] text-xs">
                     Dilluns a Divendres: <strong>08:00 - 19:30 h</strong> (ininterromput)
                   </p>
-                  <p className="text-[#9CA3AF] text-xs mt-0.5">
+                  <p className="text-[#4B5563] text-xs mt-0.5">
                     Caps de setmana: Assistència a curses segons calendari oficial FCA/RFEDA/WRC.
                   </p>
                 </div>
@@ -290,18 +294,18 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
             </div>
 
             {/* Quick Map Preview Card */}
-            <div className="p-4 bg-[#1C1E24] rounded-2xl border border-[#2A2D36]">
-              <div className="flex items-center justify-between text-xs text-[#9CA3AF] mb-2">
-                <span className="font-semibold text-[#F4F5F7] flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-[#FFD100]" />
+            <div className="p-4 bg-[#E4E7EC] rounded-2xl border border-[#CBD2DC]">
+              <div className="flex items-center justify-between text-xs text-[#4B5563] mb-2">
+                <span className="font-semibold text-[#111215] flex items-center gap-1.5">
+                  <Building2 className="w-4 h-4 text-[#B45309]" />
                   Localització Estratègica
                 </span>
-                <span className="text-[10px] font-mono text-[#FFD100]">A 2 min del Circuit</span>
+                <span className="text-[10px] font-mono font-bold text-[#B45309]">A 2 min del Circuit</span>
               </div>
-              <div className="h-28 w-full rounded-xl bg-[#111215] border border-[#2A2D36] flex items-center justify-center relative overflow-hidden text-center p-3">
-                <div className="relative z-10 text-xs text-[#F4F5F7]">
-                  <p className="font-mono text-[#FFD100] font-bold">41°34'12.4"N 2°15'40.8"E</p>
-                  <p className="text-[11px] text-[#9CA3AF] mt-0.5">Sector Motorsport Montmeló · Accés directe C-17 / AP-7</p>
+              <div className="h-28 w-full rounded-xl bg-[#F4F5F7] border border-[#CBD2DC] flex items-center justify-center relative overflow-hidden text-center p-3">
+                <div className="relative z-10 text-xs text-[#111215]">
+                  <p className="font-mono text-[#B45309] font-bold">41°34'12.4"N 2°15'40.8"E</p>
+                  <p className="text-[11px] text-[#4B5563] mt-0.5">Sector Motorsport Montmeló · Accés directe C-17 / AP-7</p>
                 </div>
               </div>
             </div>
@@ -310,23 +314,23 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
 
           {/* Form Column (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="bg-[#1C1E24] p-6 sm:p-8 rounded-2xl border border-[#2A2D36]">
+            <div className="bg-[#E4E7EC] p-6 sm:p-8 rounded-2xl border border-[#CBD2DC]">
               
               <div className="mb-6">
                 <div className="flex items-center gap-2 mb-1">
                   <FileCheck2 className="w-5 h-5 text-[#E10600]" />
-                  <h3 className="text-xl font-bold font-heading text-[#F4F5F7]">
+                  <h3 className="text-xl font-bold font-heading text-[#111215]">
                     Formulari de Sol·licitud Operativa & Comandes
                   </h3>
                 </div>
-                <p className="text-xs text-[#9CA3AF]">
+                <p className="text-xs text-[#4B5563]">
                   Emplena les dades per a rebre resposta de l'enginyer responsable en un màxim de 24 hores laborables.
                 </p>
               </div>
 
               {submittedTicket ? (
                 /* Success Ticket State */
-                <div className="p-6 rounded-xl bg-[#111215] border border-[#FFD100] space-y-4 animate-in fade-in">
+                <div className="p-6 rounded-xl bg-[#F4F5F7] border border-[#CBD2DC] space-y-4 animate-in fade-in">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 bg-[#FFD100] text-[#111215] rounded-xl">
                       <CheckCircle2 className="w-7 h-7" />
@@ -335,34 +339,34 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[#111215] bg-[#FFD100] px-2 py-0.5 rounded font-bold">
                         Petició Registrada amb Èxit
                       </span>
-                      <h4 className="text-lg font-bold text-[#F4F5F7] font-heading mt-1">
+                      <h4 className="text-lg font-bold text-[#111215] font-heading mt-1">
                         Gràcies, {submittedTicket.nom}!
                       </h4>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#1C1E24] rounded-lg border border-[#2A2D36] space-y-2 text-xs font-mono">
-                    <div className="flex justify-between border-b border-[#2A2D36] pb-2">
-                      <span className="text-[#9CA3AF]">Codi de Tiquet Tècnic:</span>
+                  <div className="p-4 bg-[#FFFFFF] rounded-lg border border-[#CBD2DC] space-y-2 text-xs font-mono">
+                    <div className="flex justify-between border-b border-[#CBD2DC] pb-2">
+                      <span className="text-[#4B5563]">Codi de Tiquet Tècnic:</span>
                       <span className="text-[#E10600] font-bold">{submittedTicket.ticketId}</span>
                     </div>
-                    <div className="flex justify-between border-b border-[#2A2D36] pb-2">
-                      <span className="text-[#9CA3AF]">Data de Registre:</span>
-                      <span className="text-[#F4F5F7]">{submittedTicket.date}</span>
+                    <div className="flex justify-between border-b border-[#CBD2DC] pb-2">
+                      <span className="text-[#4B5563]">Data de Registre:</span>
+                      <span className="text-[#111215]">{submittedTicket.date}</span>
                     </div>
-                    <div className="flex justify-between border-b border-[#2A2D36] pb-2">
-                      <span className="text-[#9CA3AF]">Equip / Escuderia:</span>
-                      <span className="text-[#F4F5F7]">{submittedTicket.empresa}</span>
+                    <div className="flex justify-between border-b border-[#CBD2DC] pb-2">
+                      <span className="text-[#4B5563]">Equip / Escuderia:</span>
+                      <span className="text-[#111215]">{submittedTicket.empresa}</span>
                     </div>
                     <div className="pt-1">
-                      <span className="text-[#9CA3AF] block mb-1">Resum Consulta Operativa:</span>
-                      <p className="text-[#F4F5F7] font-sans italic bg-[#111215] p-2.5 rounded border border-[#2A2D36]">
+                      <span className="text-[#4B5563] block mb-1">Resum Consulta Operativa:</span>
+                      <p className="text-[#111215] font-sans italic bg-[#F4F5F7] p-2.5 rounded border border-[#CBD2DC]">
                         "{submittedTicket.consulta}"
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#9CA3AF]">
+                  <p className="text-xs text-[#4B5563]">
                     La vostra petició s'ha enviat correctament al nostre equip tècnic. Un enginyer homologador es posarà en contacte per a coordinar els detalls.
                   </p>
 
@@ -401,7 +405,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                           consulta: ''
                         });
                       }}
-                      className="px-4 py-2.5 bg-[#E10600] hover:bg-[#C40500] text-[#F4F5F7] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="px-4 py-2.5 bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                     >
                       Enviar una altra consulta
                     </button>
@@ -419,7 +423,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                   {/* Row 1: Nom & Empresa */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Nom i Cognoms <span className="text-[#E10600]">*</span>
                       </label>
                       <input
@@ -429,12 +433,12 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                         placeholder="Ex: Jordi Solà i Roca"
                         value={formData.nom}
                         onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Empresa / Escuderia / Equip <span className="text-[#E10600]">*</span>
                       </label>
                       <input
@@ -444,7 +448,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                         placeholder="Ex: Escuderia Osona / RallyTeam BCN"
                         value={formData.empresa}
                         onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -452,7 +456,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                   {/* Row 2: Correu & Telèfon */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Correu Electrònic <span className="text-[#E10600]">*</span>
                       </label>
                       <input
@@ -462,12 +466,12 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                         placeholder="equip@motorsport.cat"
                         value={formData.correu}
                         onChange={(e) => setFormData({ ...formData, correu: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Telèfon de Contacte
                       </label>
                       <input
@@ -476,7 +480,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                         placeholder="+34 600 000 000"
                         value={formData.telefon}
                         onChange={(e) => setFormData({ ...formData, telefon: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -484,14 +488,14 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                   {/* Row 3: Disciplina & Tipus Consulta */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Categoria / Disciplina
                       </label>
                       <select
                         name="disciplina"
                         value={formData.disciplina}
                         onChange={(e) => setFormData({ ...formData, disciplina: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#FFD100] rounded-xl px-3 py-2.5 text-xs text-[#F4F5F7] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                       >
                         <option value="Rally2">Rally2 / R5 (FIA WRC2)</option>
                         <option value="Rally4">Rally4 (Campionat de Catalunya / ERC)</option>
@@ -504,14 +508,14 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                         Objecte de la Petició
                       </label>
                       <select
                         name="tipusConsulta"
                         value={formData.tipusConsulta}
                         onChange={(e) => setFormData({ ...formData, tipusConsulta: e.target.value })}
-                        className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#FFD100] rounded-xl px-3 py-2.5 text-xs text-[#F4F5F7] focus:outline-none transition-colors"
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                       >
                         <option value="Comanda Accessoris FIA">Comanda d'Accessoris Homologats FIA</option>
                         <option value="Assessorament Tècnic">Assessorament Tècnic Personalitzat</option>
@@ -526,7 +530,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
 
                   {/* Field: Consulta Operativa */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                       Consulta Operativa Detallada <span className="text-[#E10600]">*</span>
                     </label>
                     <textarea
@@ -536,27 +540,49 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                       placeholder="Indica aquí les característiques del vehicle, calendari de curses previst, referències d'homologació necessàries o qualsevol dubte tècnic per al nostre equip..."
                       value={formData.consulta}
                       onChange={(e) => setFormData({ ...formData, consulta: e.target.value })}
-                      className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors resize-y"
+                      className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors resize-y"
                     />
                   </div>
 
                   {/* Privacy check notice */}
-                  <div className="flex items-start gap-2 pt-1 text-[11px] text-[#9CA3AF]">
+                  <div className="flex items-start gap-2 pt-1 text-[11px] text-[#4B5563]">
                     <input
                       type="checkbox"
                       id="acceptPolicy"
                       name="acceptPolicy"
                       defaultChecked
                       required
-                      className="mt-0.5 rounded bg-[#111215] border-[#2A2D36] accent-[#E10600]"
+                      className="mt-0.5 rounded bg-[#FFFFFF] border-[#CBD2DC] accent-[#E10600]"
                     />
-                    <label htmlFor="acceptPolicy">
-                      Accepto la política de privacitat i el tractament de dades amb finalitats d'assessorament tècnic motorsport per part de PreparadorsEsportius S.A.
-                    </label>
+                    <div>
+                      <label htmlFor="acceptPolicy" className="cursor-pointer">
+                        He llegit les{' '}
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setIsTermsModalOpen(true)}
+                        className="font-bold underline text-[#111215] hover:text-[#E10600] transition-colors cursor-pointer"
+                      >
+                        Condicions d&apos;Ús
+                      </button>
+                      <label htmlFor="acceptPolicy" className="cursor-pointer">
+                        {' '}i les condicions de{' '}
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setIsPrivacyModalOpen(true)}
+                        className="font-bold underline text-[#111215] hover:text-[#E10600] transition-colors cursor-pointer"
+                      >
+                        Privacitat/Confidencialitat
+                      </button>
+                      <label htmlFor="acceptPolicy" className="cursor-pointer">
+                        {' '}i les accepto.
+                      </label>
+                    </div>
                   </div>
 
                   {submitError && (
-                    <div className="p-3 rounded-xl bg-[#111215] border border-[#E10600] text-xs text-[#F4F5F7] flex items-start gap-2">
+                    <div className="p-3 rounded-xl bg-[#F4F5F7] border border-[#E10600] text-xs text-[#111215] flex items-start gap-2">
                       <AlertCircle className="w-4 h-4 text-[#E10600] shrink-0 mt-0.5" />
                       <span>{submitError}</span>
                     </div>
@@ -566,7 +592,7 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-xl bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#F4F5F7] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full py-3.5 rounded-xl bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#FFFFFF] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -589,6 +615,15 @@ export const ContactSection: React.FC<Props> = ({ initialInquiryText = '' }) => 
         </div>
 
       </div>
+
+      <TermsOfUseModal
+        isOpen={isTermsModalOpen}
+        onClose={() => setIsTermsModalOpen(false)}
+      />
+      <PrivacyConfidentialityModal
+        isOpen={isPrivacyModalOpen}
+        onClose={() => setIsPrivacyModalOpen(false)}
+      />
     </section>
   );
 };

@@ -21,18 +21,18 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#111215] text-[#F4F5F7] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-[#1C1E24] border border-[#E10600] rounded-2xl p-6 space-y-4 text-center">
-            <h1 className="text-lg font-bold text-[#F4F5F7]">
+        <div className="min-h-screen bg-[#F4F5F7] text-[#111215] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-[#E4E7EC] border border-[#CBD2DC] rounded-2xl p-6 space-y-4 text-center">
+            <h1 className="text-lg font-bold text-[#111215]">
               No s'ha pogut carregar l'aplicació
             </h1>
-            <p className="text-xs text-[#9CA3AF] break-words">
+            <p className="text-xs text-[#4B5563] break-words">
               {this.state.errorMessage}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 bg-[#E10600] hover:bg-[#C40500] text-[#F4F5F7] text-xs font-bold uppercase tracking-wider rounded-lg cursor-pointer"
+              className="px-4 py-2 bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider rounded-lg cursor-pointer"
             >
               Recarregar pàgina
             </button>

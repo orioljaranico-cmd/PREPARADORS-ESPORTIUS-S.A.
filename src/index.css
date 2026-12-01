@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --radius-xs: 0.08375rem;
+  --radius-sm: 0.1675rem;
+  --radius-md: 0.25125rem;
+  --radius-lg: 0.335rem;
+  --radius-xl: 0.5025rem;
+  --radius-2xl: 0.67rem;
+  --radius-3xl: 1.005rem;
+  --radius-4xl: 1.34rem;
+  --radius: 0.1675rem;
+}
+
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
   
-  h1, h2, h3, h4, .font-heading {
-    font-family: 'Chakra Petch', 'Inter', sans-serif;
-    letter-spacing: -0.01em;
-  }
-
-  .font-round-title, .font-rounded-display {
+  h1, h2, h3, h4, h5, h6, .font-heading, .font-round-title, .font-rounded-display {
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
     letter-spacing: -0.025em;
   }
@@ -21,10 +28,10 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #111215;
+  background: #F4F5F7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1C1E24;
+  background: #CBD2DC;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

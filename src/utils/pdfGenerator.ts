@@ -603,7 +603,10 @@ export async function generateProductPdf(product: ProductItem): Promise<void> {
   y = drawSectionHeading('COMPATIBILITAT, DISCIPLINES I ENVIAMENT', y);
 
   const logisticsRows: { label: string; value: string }[] = [
-    { label: 'Vehicles Compatibles', value: product.compatibility.join(' · ') },
+    {
+      label: product.isUniversal ? 'Aplicacio / Us Universal' : 'Vehicles Compatibles',
+      value: product.compatibility.join(' · '),
+    },
     { label: 'Disciplines Aptes', value: product.disciplines.join(' · ') },
     {
       label: 'Termini i Agencia',

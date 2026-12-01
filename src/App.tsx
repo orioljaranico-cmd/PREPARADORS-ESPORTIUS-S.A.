@@ -16,6 +16,7 @@ import { TechnicalModal } from './components/TechnicalModal';
 import { QuoteCartDrawer, CartItem } from './components/QuoteCartDrawer';
 import { LegalModals, LegalModalType } from './components/LegalModals';
 import { AssessoramentModal } from './components/AssessoramentModal';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ProductItem } from './data/mockData';
 import { CheckCircle2 } from 'lucide-react';
 
@@ -31,7 +32,7 @@ const ROUTE_PATHS: Record<PageTabId, string> = {
 
 const PAGE_TITLES: Record<PageTabId, string> = {
   inici: 'Inici | PreparadorsEsportius S.A. — Enginyeria de Ral·lis i FIA',
-  cataleg: 'Serveis i Catàleg FIA | PreparadorsEsportius S.A.',
+  cataleg: 'Catàleg | PreparadorsEsportius S.A.',
   quisom: 'Qui Som | PreparadorsEsportius S.A.',
   blog: 'Blog Tècnic FIA | PreparadorsEsportius S.A.',
   contacte: 'Contacte i Taller | PreparadorsEsportius S.A.',
@@ -155,7 +156,7 @@ export default function App() {
   const cartProductIds = cartItems.map(i => i.product.id);
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#111215] text-[#F4F5F7] flex flex-col font-sans selection:bg-[#E10600] selection:text-[#F4F5F7]">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#F4F5F7] text-[#111215] flex flex-col font-sans selection:bg-[#E10600] selection:text-[#FFFFFF]">
       
       {/* 1. Mandatory Student Academic Disclaimer Banner */}
       <StudentDisclaimerBanner />
@@ -170,7 +171,7 @@ export default function App() {
       />
 
       {/* Main Content Area: Dedicated Page per Header Tab */}
-      <main className="flex-1 bg-[#111215]">
+      <main className="flex-1 bg-[#F4F5F7]">
         {activeSection === 'inici' && (
           <Hero
             onExploreCatalog={() => handleNavigate('cataleg')}
@@ -219,6 +220,7 @@ export default function App() {
         onRemoveItem={handleRemoveFromCart}
         onProceedToForm={handleProceedToForm}
         onClearCart={handleClearCart}
+        onExploreCatalog={() => handleNavigate('cataleg')}
       />
 
       {/* Legal & Educational Modals */}
@@ -235,11 +237,14 @@ export default function App() {
 
       {/* Temporary Feedback Notification Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#1C1E24] border border-[#FFD100] text-[#F4F5F7] text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 animate-in slide-in-from-bottom-3 duration-200">
-          <CheckCircle2 className="w-4 h-4 text-[#FFD100] shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-[#FFFFFF] border border-[#CBD2DC] text-[#111215] text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 animate-in slide-in-from-bottom-3 duration-200">
+          <CheckCircle2 className="w-4 h-4 text-[#B45309] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
+
+      {/* Cookie Acceptance Banner */}
+      <CookieConsentBanner onOpenCookiePolicy={() => setLegalModalType('cookies')} />
 
     </div>
   );

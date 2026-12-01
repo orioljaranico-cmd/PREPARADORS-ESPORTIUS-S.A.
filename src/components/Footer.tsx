@@ -5,7 +5,7 @@ import {
   MapPin, 
   Phone, 
   Mail, 
-  GraduationCap, 
+  AlertCircle, 
   Award, 
   ChevronRight, 
   FileText, 
@@ -115,27 +115,27 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
   };
 
   return (
-    <footer className="bg-[#111215] text-[#9CA3AF] border-t border-[#2A2D36] relative">
+    <footer className="bg-[#E4E7EC] text-[#4B5563] border-t border-[#CBD2DC] relative">
       
       {/* Top Banner: Mandatory Student Educational Disclosure */}
-      <div className="bg-[#1C1E24] border-b border-[#2A2D36] py-4 px-4 sm:px-6">
+      <div className="bg-[#F4F5F7] border-b border-[#CBD2DC] py-4 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
           <div className="flex items-center gap-3">
-            <span className="p-2 bg-[#E10600] text-[#F4F5F7] rounded-lg shrink-0">
-              <GraduationCap className="w-5 h-5" />
+            <span className="p-2 bg-[#E10600] text-[#FFFFFF] rounded-lg shrink-0">
+              <AlertCircle className="w-5 h-5" />
             </span>
             <div>
-              <p className="text-xs sm:text-sm font-semibold text-[#F4F5F7]">
+              <p className="text-xs sm:text-sm font-semibold text-[#111215]">
                 Avís d'Àmbit Estudiantil & Projecte Acadèmic
               </p>
-              <p className="text-[11px] text-[#9CA3AF]">
+              <p className="text-[11px] text-[#4B5563]">
                 Aquesta és una web de prova fictícia generada exclusivament per a finalitats d'aprenentatge i avaluació acadèmica en desenvolupament frontend (React + Tailwind CSS).
               </p>
             </div>
           </div>
           <button
             onClick={() => onOpenLegal('estudiantil')}
-            className="px-3.5 py-1.5 rounded-lg bg-[#111215] hover:bg-[#2A2D36] text-xs font-semibold text-[#FFD100] border border-[#2A2D36] transition-colors shrink-0 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-lg bg-[#E4E7EC] hover:bg-[#D5DAE2] text-xs font-semibold text-[#111215] border border-[#CBD2DC] transition-colors shrink-0 cursor-pointer"
           >
             Veure Declaració Acadèmica
           </button>
@@ -157,27 +157,27 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                 />
               </div>
               <div>
-                <span className="font-heading font-black text-xl tracking-tight text-[#F4F5F7] uppercase">
+                <span className="font-heading font-black text-xl tracking-tight text-[#111215] uppercase">
                   Preparadors<span className="text-[#E10600]">Esportius</span>
                 </span>
-                <span className="text-[10px] font-mono text-[#FFD100] block font-semibold">
+                <span className="text-[10px] font-mono text-[#B45309] block font-semibold">
                   S.A. · Motorsport & FIA Homologation
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-[#9CA3AF] leading-relaxed">
+            <p className="text-xs text-[#4B5563] leading-relaxed">
               Especialistes en la distribució d'accessoris homologats per la FIA, construcció d'arcs de seguretat sota l'Annex J de l'Art. 253 i posada a punt en banc de potència 4x4 per a vehicles de competició de ral·li.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-mono bg-[#1C1E24] border border-[#2A2D36] px-2 py-1 rounded text-[#FFD100]">
+              <span className="text-[10px] font-mono bg-[#F4F5F7] border border-[#CBD2DC] px-2 py-1 rounded text-[#B45309] font-semibold">
                 FIA APPROVED
               </span>
-              <span className="text-[10px] font-mono bg-[#1C1E24] border border-[#2A2D36] px-2 py-1 rounded text-[#9CA3AF]">
+              <span className="text-[10px] font-mono bg-[#F4F5F7] border border-[#CBD2DC] px-2 py-1 rounded text-[#4B5563]">
                 RFEDA / FCA
               </span>
-              <span className="text-[10px] font-mono bg-[#1C1E24] border border-[#2A2D36] px-2 py-1 rounded text-[#F4F5F7]">
+              <span className="text-[10px] font-mono bg-[#F4F5F7] border border-[#CBD2DC] px-2 py-1 rounded text-[#111215] font-semibold">
                 ISO 9001 TÈCNIC
               </span>
             </div>
@@ -185,13 +185,13 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
 
           {/* Column 2: Navigation Links (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F4F5F7] font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
               Seccions Web
             </h4>
             <ul className="space-y-2 text-xs">
               {[
                 { id: 'inici', path: '/inici', label: 'Inici' },
-                { id: 'cataleg', path: '/cataleg', label: 'Serveis/Catàleg FIA' },
+                { id: 'cataleg', path: '/cataleg', label: 'Catàleg' },
                 { id: 'quisom', path: '/quisom', label: 'Qui Som' },
                 { id: 'blog', path: '/blog', label: 'Blog & Butlletins' },
                 { id: 'contacte', path: '/contacte', label: 'Contacte i Taller' },
@@ -203,7 +203,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                       e.preventDefault();
                       onNavigate(item.id);
                     }}
-                    className="hover:text-[#FFD100] transition-colors flex items-center gap-1.5 text-[#9CA3AF] hover:translate-x-0.5 transform duration-150"
+                    className="hover:text-[#111215] transition-colors flex items-center gap-1.5 text-[#4B5563] hover:translate-x-0.5 transform duration-150"
                   >
                     <ChevronRight className="w-3 h-3 text-[#E10600]" /> {item.label}
                   </a>
@@ -214,23 +214,23 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
 
           {/* Column 3: Contact Recap (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F4F5F7] font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
               Oficina i Atenció
             </h4>
-            <div className="space-y-2.5 text-xs text-[#9CA3AF]">
+            <div className="space-y-2.5 text-xs text-[#4B5563]">
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#E10600] shrink-0 mt-0.5" />
                 <span>Carrer del Motorsport 14, 08160 Montmeló (Barcelona)</span>
               </p>
-              <p className="flex items-center gap-2 font-mono text-[#F4F5F7]">
-                <Phone className="w-4 h-4 text-[#FFD100] shrink-0" />
+              <p className="flex items-center gap-2 font-mono text-[#111215]">
+                <Phone className="w-4 h-4 text-[#B45309] shrink-0" />
                 <span>+34 938 456 789</span>
               </p>
               <p className="flex items-start gap-2 font-mono min-w-0">
-                <Mail className="w-4 h-4 text-[#FFD100] shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                 <span className="break-all">contacte@preparadorsesportius.cat</span>
               </p>
-              <p className="text-[11px] text-[#9CA3AF] pt-1 border-t border-[#2A2D36]">
+              <p className="text-[11px] text-[#4B5563] pt-1 border-t border-[#CBD2DC]">
                 Horari: Dl a Dv 08:00 - 19:30 h
               </p>
             </div>
@@ -238,10 +238,10 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
 
           {/* Column 4: Newsletter & Bulletins (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F4F5F7] font-heading">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
               Butlletins Tècnics FIA
             </h4>
-            <p className="text-xs text-[#9CA3AF]">
+            <p className="text-xs text-[#4B5563]">
               Rep alertes immediates sobre canvis d'homologació, caducitat de baquets i novetats de reglament de ral·li.
             </p>
 
@@ -259,22 +259,22 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                   placeholder="el-teu-correu@escuderia.cat"
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="w-full bg-[#1C1E24] border border-[#2A2D36] focus:border-[#E10600] rounded-lg px-3 py-2 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                  className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-lg px-3 py-2 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-2 bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#F4F5F7] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full py-2 bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#FFFFFF] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-3.5 h-3.5 text-[#F4F5F7] animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5 text-[#FFFFFF] animate-spin" />
                     <span>Enviant...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5 text-[#F4F5F7]" />
+                    <Send className="w-3.5 h-3.5 text-[#FFFFFF]" />
                     <span>Subscriure's a Novetats Tècniques</span>
                   </>
                 )}
@@ -288,8 +288,8 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
             )}
 
             {subscribedData && (
-              <div className="p-2.5 rounded-lg bg-[#1C1E24] border border-[#FFD100] space-y-2">
-                <p className="text-[11px] text-[#FFD100] font-mono">
+              <div className="p-2.5 rounded-lg bg-[#F4F5F7] border border-[#CBD2DC] space-y-2">
+                <p className="text-[11px] text-[#B45309] font-mono font-semibold">
                   ✓ Sol·licitud enviada! Ref: {subscribedData.refCode}
                 </p>
                 <button
@@ -317,39 +317,39 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
         </div>
 
         {/* Fictional Legal Links Row & Bottom Disclaimer */}
-        <div className="mt-12 pt-8 border-t border-[#2A2D36] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+        <div className="mt-12 pt-8 border-t border-[#CBD2DC] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#4B5563]">
           
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
             <button
               onClick={() => onOpenLegal('avis-legal')}
-              className="hover:text-[#F4F5F7] underline decoration-[#2A2D36] transition-colors cursor-pointer"
+              className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
               Avís Legal (Fictici)
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('privacitat')}
-              className="hover:text-[#F4F5F7] underline decoration-[#2A2D36] transition-colors cursor-pointer"
+              className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
               Política de Privacitat
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('cookies')}
-              className="hover:text-[#F4F5F7] underline decoration-[#2A2D36] transition-colors cursor-pointer"
+              className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
               Política de Cookies
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('estudiantil')}
-              className="text-[#FFD100] hover:underline font-semibold transition-colors cursor-pointer"
+              className="text-[#B45309] hover:underline font-semibold transition-colors cursor-pointer"
             >
               Avís Estudiantil
             </button>
           </div>
 
-          <div className="text-center md:text-right font-mono text-[11px] text-[#9CA3AF]">
+          <div className="text-center md:text-right font-mono text-[11px] text-[#4B5563]">
             © 2026 PreparadorsEsportius S.A. — Web de prova per a projecte acadèmic estudiantil.
           </div>
         </div>

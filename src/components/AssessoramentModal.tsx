@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   X,
-  Wrench,
   Send,
   CheckCircle2,
   AlertCircle,
@@ -155,36 +154,26 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/80 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/55 flex items-center justify-center p-4">
       <div
-        className="relative w-full max-w-2xl bg-[#1C1E24] border border-[#2A2D36] rounded-2xl shadow-2xl overflow-hidden text-[#F4F5F7]"
+        className="relative w-full max-w-2xl bg-[#F4F5F7] border border-[#CBD2DC] rounded-2xl shadow-2xl overflow-hidden text-[#111215]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="assessorament-modal-title"
       >
-        <div className="h-1.5 w-full bg-[#E10600]" />
-
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[#2A2D36] flex items-start justify-between gap-4 bg-[#111215]">
-          <div className="flex items-start gap-3">
-            <div className="p-2.5 bg-[#E10600] text-[#F4F5F7] rounded-xl shrink-0 mt-0.5">
-              <Wrench className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#FFD100]">
-                Departament d'Enginyeria Motorsport
-              </span>
-              <h3 id="assessorament-modal-title" className="text-lg sm:text-xl font-bold font-heading text-[#F4F5F7] mt-0.5">
-                Sol·licitud d'Assessorament Tècnic
-              </h3>
-              <p className="text-xs text-[#9CA3AF] mt-1">
-                Explica'ns quin cotxe prepares i rebràs orientació directa dels nostres enginyers sobre homologació FIA, xassís i posada a punt.
-              </p>
-            </div>
+        <div className="px-6 py-5 border-b border-[#CBD2DC] flex items-start justify-between gap-4 bg-[#E4E7EC]">
+          <div>
+            <h3 id="assessorament-modal-title" className="text-lg sm:text-xl font-bold font-heading text-[#111215]">
+              Sol·licitud d'Assessorament Tècnic
+            </h3>
+            <p className="text-xs text-[#4B5563] mt-1">
+              Explica'ns quin cotxe prepares i rebràs orientació directa dels nostres enginyers sobre homologació FIA, xassís i posada a punt.
+            </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-[#9CA3AF] hover:text-[#F4F5F7] rounded-lg hover:bg-[#1C1E24] transition-colors shrink-0 cursor-pointer"
+            className="p-2 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] transition-colors shrink-0 cursor-pointer"
             aria-label="Tancar assessorament"
           >
             <X className="w-5 h-5" />
@@ -194,7 +183,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
         {/* Body */}
         <div className="p-6 max-h-[78vh] overflow-y-auto">
           {submittedData ? (
-            <div className="p-6 rounded-xl bg-[#111215] border border-[#FFD100] space-y-4">
+            <div className="p-6 rounded-xl bg-[#E4E7EC] border border-[#CBD2DC] space-y-4">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-[#FFD100] text-[#111215] rounded-xl">
                   <CheckCircle2 className="w-7 h-7" />
@@ -203,32 +192,32 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#111215] bg-[#FFD100] px-2 py-0.5 rounded font-bold">
                     Assessorament Sol·licitat
                   </span>
-                  <h4 className="text-lg font-bold text-[#F4F5F7] font-heading mt-1">
+                  <h4 className="text-lg font-bold text-[#111215] font-heading mt-1">
                     Gràcies, {submittedData.nom}!
                   </h4>
                 </div>
               </div>
 
-              <div className="p-3.5 bg-[#1C1E24] rounded-lg border border-[#2A2D36] text-xs font-mono space-y-1.5">
+              <div className="p-3.5 bg-[#FFFFFF] rounded-lg border border-[#CBD2DC] text-xs font-mono space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-[#9CA3AF]">Referència:</span>
+                  <span className="text-[#4B5563]">Referència:</span>
                   <span className="text-[#E10600] font-bold">{submittedData.refCode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9CA3AF]">Data de Registre:</span>
-                  <span className="text-[#F4F5F7]">{submittedData.date}</span>
+                  <span className="text-[#4B5563]">Data de Registre:</span>
+                  <span className="text-[#111215]">{submittedData.date}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9CA3AF]">Àrea tècnica:</span>
-                  <span className="text-[#F4F5F7]">{submittedData.area}</span>
+                  <span className="text-[#4B5563]">Àrea tècnica:</span>
+                  <span className="text-[#111215]">{submittedData.area}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#9CA3AF]">Vehicle:</span>
-                  <span className="text-[#F4F5F7]">{submittedData.vehicle}</span>
+                  <span className="text-[#4B5563]">Vehicle:</span>
+                  <span className="text-[#111215]">{submittedData.vehicle}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#9CA3AF]">
+              <p className="text-xs text-[#4B5563]">
                 Hem rebut correctament la teva consulta d'assessorament tècnic. Un enginyer especialista en la teva categoria contactarà amb tu en menys de 24 hores laborables.
               </p>
 
@@ -254,7 +243,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="px-4 py-2.5 bg-[#E10600] hover:bg-[#C40500] text-[#F4F5F7] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                 >
                   Tancar
                 </button>
@@ -269,7 +258,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Nom i Cognoms <span className="text-[#E10600]">*</span>
                   </label>
                   <input
@@ -279,12 +268,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     placeholder="Ex: Marc Vilalta"
                     value={formData.nom}
                     onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Correu Electrònic <span className="text-[#E10600]">*</span>
                   </label>
                   <input
@@ -294,14 +283,14 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     placeholder="pilot@escuderia.cat"
                     value={formData.correu}
                     onChange={(e) => setFormData({ ...formData, correu: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Telèfon de Contacte
                   </label>
                   <input
@@ -310,12 +299,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     placeholder="+34 600 000 000"
                     value={formData.telefon}
                     onChange={(e) => setFormData({ ...formData, telefon: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Vehicle / Model de Ral·li
                   </label>
                   <input
@@ -324,21 +313,21 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     placeholder="Ex: Peugeot 208 Rally4 / GR Yaris"
                     value={formData.vehicle}
                     onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Categoria / Disciplina
                   </label>
                   <select
                     name="disciplina"
                     value={formData.disciplina}
                     onChange={(e) => setFormData({ ...formData, disciplina: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#FFD100] rounded-xl px-3 py-2.5 text-xs text-[#F4F5F7] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                   >
                     <option value="Rally2">Rally2 / R5 (FIA WRC2)</option>
                     <option value="Rally4">Rally4 (Campionat de Catalunya / ERC)</option>
@@ -351,14 +340,14 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                     Àrea d'Assessorament
                   </label>
                   <select
                     name="areaAssessorament"
                     value={formData.area}
                     onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                    className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#FFD100] rounded-xl px-3 py-2.5 text-xs text-[#F4F5F7] focus:outline-none transition-colors"
+                    className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                   >
                     <option value="Preparació Integral / Xassís">Preparació Integral / Xassís</option>
                     <option value="Suspensions i Geometries">Suspensions i Geometries</option>
@@ -371,7 +360,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#F4F5F7] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
                   Què vols millorar o consultar? <span className="text-[#E10600]">*</span>
                 </label>
                 <textarea
@@ -381,26 +370,26 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   placeholder="Explica'ns el teu objectiu, pressupost aproximat, tipus de superfície (asfalt/terra) o quins dubtes tècnics tens..."
                   value={formData.missatge}
                   onChange={(e) => setFormData({ ...formData, missatge: e.target.value })}
-                  className="w-full bg-[#111215] border border-[#2A2D36] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#F4F5F7] placeholder-[#9CA3AF] focus:outline-none transition-colors resize-y"
+                  className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors resize-y"
                 />
               </div>
 
               {submitError && (
-                <div className="p-3 rounded-xl bg-[#111215] border border-[#E10600] text-xs text-[#F4F5F7] flex items-start gap-2">
+                <div className="p-3 rounded-xl bg-[#E4E7EC] border border-[#E10600] text-xs text-[#111215] flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-[#E10600] shrink-0 mt-0.5" />
                   <span>{submitError}</span>
                 </div>
               )}
 
               <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <p className="text-[11px] text-[#9CA3AF] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#FFD100] shrink-0" />
+                <p className="text-[11px] text-[#4B5563] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>Resposta directa d'un enginyer de ral·lis.</span>
                 </p>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#F4F5F7] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#E10600] hover:bg-[#C40500] disabled:opacity-60 disabled:cursor-not-allowed text-[#FFFFFF] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
