@@ -35,8 +35,8 @@ export interface TranslationBundle {
       blog: string;
       contacte: string;
     };
-    assessoramentFull: string;
-    assessoramentShort: string;
+    downloadCatalogFull: string;
+    downloadCatalogShort: string;
     cart: string;
     cartTitle: string;
     cartAria: string;
@@ -324,6 +324,10 @@ export interface TranslationBundle {
     additionalCommentsTitle: string;
     noAdditionalComments: string;
     qtyLabel: string;
+    operatingWarningTitle: string;
+    operatingWarningP1: string;
+    operatingWarningP2: string;
+    operatingWarningP3: string;
   };
   assessoramentModal: {
     title: string;
@@ -358,6 +362,73 @@ export interface TranslationBundle {
     submittingBtn: string;
     errorDefault: string;
     errorConnection: string;
+  };
+  flipbook: {
+    docTitle: string;
+    toolbarSubtitle: string;
+    searchPlaceholder: string;
+    searchNoResults: string;
+    indexBtn: string;
+    thumbnailsBtn: string;
+    singlePageMode: string;
+    bookSpreadMode: string;
+    zoomInAria: string;
+    zoomOutAria: string;
+    downloadPdfBtn: string;
+    generatingPdf: string;
+    fullscreenAria: string;
+    closeBtn: string;
+    closeAria: string;
+    firstPageAria: string;
+    prevPageAria: string;
+    nextPageAria: string;
+    lastPageAria: string;
+    pageWord: string;
+    ofWord: string;
+    coverBadge: string;
+    coverTitle: string;
+    coverSubtitle: string;
+    coverTagline: string;
+    coverStats: { label: string; value: string }[];
+    coverOpenBtn: string;
+    brandsFeaturedLabel: string;
+    editorialTag: string;
+    editorialTitle: string;
+    editorialP1: string;
+    editorialP2: string;
+    editorialPillarsTitle: string;
+    editorialPillars: { title: string; desc: string }[];
+    dynoSummaryTitle: string;
+    dynoSummaryDesc: string;
+    indexEyebrow: string;
+    indexTitle: string;
+    indexSubtitle: string;
+    coverEntryLabel: string;
+    editorialEntryLabel: string;
+    indexEntryLabel: string;
+    backCoverEntryLabel: string;
+    chapterPrefix: string;
+    refsWord: string;
+    pageShort: string;
+    runningHeaderRight: string;
+    runningFooterNote: string;
+    vatExclNote: string;
+    refPrefix: string;
+    backCoverTag: string;
+    backCoverTitle: string;
+    backCoverSubtitle: string;
+    backCoverAddressLabel: string;
+    backCoverAddress: string;
+    backCoverHoursLabel: string;
+    backCoverHours: string;
+    backCoverContactLabel: string;
+    backCoverPhone: string;
+    backCoverEmergency: string;
+    backCoverEmail: string;
+    backCoverWeb: string;
+    backCoverCerts: string;
+    backCoverEditionCode: string;
+    backCoverDisclaimer: string;
   };
   footer: {
     studentTitle: string;
@@ -539,8 +610,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         blog: 'Blog',
         contacte: 'Contacte',
       },
-      assessoramentFull: 'Assessorament Tècnic',
-      assessoramentShort: 'Assessorament',
+      downloadCatalogFull: 'Descarregar Catàleg',
+      downloadCatalogShort: 'Catàleg 2026',
       cart: 'Cistella',
       cartTitle: 'Veure Cistella',
       cartAria: 'Cistella de productes FIA',
@@ -991,6 +1062,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       additionalCommentsTitle: 'Comentaris Addicionals:',
       noAdditionalComments: 'Sense comentaris addicionals.',
       qtyLabel: 'Quantitat',
+      operatingWarningTitle: 'Advertència de Funcionament i Verificació Tècnica',
+      operatingWarningP1: "En confirmar i enviar aquesta sol·licitud de comanda, el nostre departament d'enginyeria es posarà en contacte amb vostè per sol·licitar l'enviament de la fitxa tècnica del vehicle (Permís de Circulació, Targeta ITV o Passaport Tècnic FIA i número de bastidor VIN) a fi de verificar i confirmar formalment la compatibilitat exacta dels components.",
+      operatingWarningP2: "Aquesta sol·licitud té caràcter de pre-reserva tècnica i no genera cap càrrec ni compromís ferm de lliurament fins que PreparadorsEsportius S.A. validi l'estoc real, el termini d'expedició i l'adequació reglamentària.",
+      operatingWarningP3: "Un cop confirmada la compatibilitat documental, rebrà la confirmació formal de comanda i la factura proforma corresponent. La instal·lació de material de competició ha de ser realitzada per tècnics qualificats d'acord amb l'Annex J de la FIA.",
     },
     assessoramentModal: {
       title: "Sol·licitud d'Assessorament Tècnic",
@@ -1040,6 +1115,87 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       submittingBtn: 'Enviant...',
       errorDefault: "No s'ha pogut enviar la sol·licitud d'assessorament. Torna-ho a provar.",
       errorConnection: "Error de connexió en enviar l'assessorament. Comprova la teva connexió i torna-ho a provar.",
+    },
+    flipbook: {
+      docTitle: 'Catàleg Digital 2026 | PreparadorsEsportius S.A.',
+      toolbarSubtitle: 'Catàleg Digital Competició 2026',
+      searchPlaceholder: 'Cercar producte, marca o SKU...',
+      searchNoResults: 'Cap producte trobat al catàleg',
+      indexBtn: 'Índex',
+      thumbnailsBtn: 'Vista Pàgines',
+      singlePageMode: '1 Pàgina',
+      bookSpreadMode: 'Mode Llibre',
+      zoomInAria: 'Ampliar zoom',
+      zoomOutAria: 'Reduir zoom',
+      downloadPdfBtn: 'Descarregar PDF',
+      generatingPdf: 'Generant PDF...',
+      fullscreenAria: 'Pantalla completa',
+      closeBtn: 'Tancar Catàleg',
+      closeAria: 'Tancar visor de catàleg digital',
+      firstPageAria: 'Primera pàgina (Portada)',
+      prevPageAria: 'Pàgina anterior',
+      nextPageAria: 'Pàgina següent',
+      lastPageAria: 'Última pàgina (Contraportada)',
+      pageWord: 'Pàg.',
+      ofWord: 'de',
+      coverBadge: 'EDICIÓ OFICIAL COMPETICIÓ · 2026',
+      coverTitle: 'CATÀLEG GENERAL RAL·LI & FIA 2026',
+      coverSubtitle: 'Equipament homologat FIA, gàbies antivolc Annex J, xassís, frenada, escapaments i electrònica de competició.',
+      coverTagline: 'MONTMELÓ · CIRCUIT DE BARCELONA-CATALUNYA',
+      coverStats: [
+        { label: 'Referències FIA', value: '248' },
+        { label: 'Capítols Tècnics', value: '12' },
+        { label: 'Vehicles + Universal', value: '13' },
+        { label: 'Tarifa Vigència', value: '2026' },
+      ],
+      coverOpenBtn: 'Obrir Catàleg i Passar Pàgines',
+      brandsFeaturedLabel: 'Marques Oficials Distribuïdes',
+      editorialTag: 'PRESENTACIÓ TÈCNICA · MONTMELÓ 2026',
+      editorialTitle: 'Enginyeria de Ral·li i Distribució Homologada FIA',
+      editorialP1: "Des de 2004 al costat del Circuit de Barcelona-Catalunya, PreparadorsEsportius S.A. selecciona i verifica cada peça de competició sota les normatives vigents de l'Annex J i els butlletins tècnics FIA 2026.",
+      editorialP2: "Aquest catàleg editorial reuneix les 248 referències oficials del nostre magatzem tècnic per a vehicles de ral·li moderns, copes de promoció, històrics FIA i equipament complet de seguretat per a pilot i copilot.",
+      editorialPillarsTitle: 'Pilars Tècnics & Serveis de Taller',
+      editorialPillars: [
+        {
+          title: 'Homologacions FIA Vigents',
+          desc: 'Seients 8855-2021 (10 anys), arnesos 8853-2016, extinció Novec 1230 i arcs Annex J Art. 253.',
+        },
+        {
+          title: 'Estoc i Enviament 24/48h',
+          desc: 'Expedició express des de Montmeló i unitat mòbil de recanvis oficials al parc d’assistència.',
+        },
+      ],
+      dynoSummaryTitle: 'Banc de Potència 4x4 Sincronitzat (1.200 CV)',
+      dynoSummaryDesc: 'Cartografies ECU/TCU personalitzades Stage 1, 2 i 3 amb Anti-Lag (ALS), Launch Control i gràfiques certificades.',
+      indexEyebrow: 'SUMARI GENERAL · EDICIÓ 2026',
+      indexTitle: 'Índex de Capítols',
+      indexSubtitle: 'Fes clic sobre qualsevol capítol o pàgina per obrir directament la secció del catàleg.',
+      coverEntryLabel: 'Portada Oficial 2026',
+      editorialEntryLabel: 'Presentació & Guia FIA',
+      indexEntryLabel: 'Índex General',
+      backCoverEntryLabel: 'Contraportada & Contacte',
+      chapterPrefix: 'Capítol',
+      refsWord: 'ref.',
+      pageShort: 'Pàg.',
+      runningHeaderRight: 'PREPARADORS ESPORTIUS S.A. · TARIFA 2026',
+      runningFooterNote: 'Preus orientatius sense IVA · Estoc i muntatge a Montmeló',
+      vatExclNote: 'sense IVA',
+      refPrefix: 'REF.',
+      backCoverTag: 'BASE TÈCNICA & DISTRIBUCIÓ OFICIAL',
+      backCoverTitle: 'La teva escuderia tècnica al peu del Circuit',
+      backCoverSubtitle: 'Assessorament en homologacions FIA, muntatge al taller de Montmeló, assistència a trams i enviaments express 24/48h.',
+      backCoverAddressLabel: 'Taller Central & Banc 4x4',
+      backCoverAddress: 'Carrer del Motorsport, Nau 14 · 08160 Montmeló (Barcelona)',
+      backCoverHoursLabel: 'Horari Taller & Recanvis',
+      backCoverHours: 'Dilluns a Divendres: 08:30–13:30 i 15:00–19:30 · Dissabtes: 09:00–13:00',
+      backCoverContactLabel: 'Atenció Directa & Urgències Ral·li',
+      backCoverPhone: 'Tel. Taller: +34 938 456 789',
+      backCoverEmergency: 'Urgències Trams: +34 670 123 456',
+      backCoverEmail: 'contacte@preparadorsesportius.cat',
+      backCoverWeb: 'www.preparadorsesportius.cat',
+      backCoverCerts: 'FIA 8855-2021 · FIA 8853-2016 · FIA 8865-2015 · Annex J Art. 253 · ISO 9001',
+      backCoverEditionCode: 'EDICIÓ DIGITAL 2026 · REF. PE-CAT-2026',
+      backCoverDisclaimer: 'Simulació acadèmica estudiantil sense activitat mercantil real.',
     },
     footer: {
       studentTitle: "Avís d'Àmbit Estudiantil & Projecte Acadèmic",
@@ -1288,8 +1444,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         blog: 'Blog',
         contacte: 'Contacto',
       },
-      assessoramentFull: 'Asesoramiento Técnico',
-      assessoramentShort: 'Asesoramiento',
+      downloadCatalogFull: 'Descargar Catálogo',
+      downloadCatalogShort: 'Catálogo 2026',
       cart: 'Cesta',
       cartTitle: 'Ver Cesta',
       cartAria: 'Cesta de productos FIA',
@@ -1740,6 +1896,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       additionalCommentsTitle: 'Comentarios Adicionales:',
       noAdditionalComments: 'Sin comentarios adicionales.',
       qtyLabel: 'Cantidad',
+      operatingWarningTitle: 'Advertencia de Funcionamiento y Verificación Técnica',
+      operatingWarningP1: 'Al confirmar y enviar esta solicitud de pedido, nuestro departamento de ingeniería se pondrá en contacto con usted para solicitarle el envío de la ficha técnica del vehículo (Permiso de Circulación, Tarjeta ITV o Pasaporte Técnico FIA y número de bastidor VIN) con el fin de verificar y confirmar formalmente la compatibilidad exacta de los componentes.',
+      operatingWarningP2: 'La presente solicitud tiene carácter de pre-reserva técnica y no genera ningún cargo ni compromiso definitivo de entrega hasta que PreparadorsEsportius S.A. valide la disponibilidad de stock, el plazo de expedición y la adecuación reglamentaria.',
+      operatingWarningP3: 'Una vez confirmada documentalmente la compatibilidad, recibirá la confirmación formal del pedido y la correspondiente factura proforma. La instalación de material de competición debe efectuarse por personal cualificado conforme al Anexo J de la FIA.',
     },
     assessoramentModal: {
       title: 'Solicitud de Asesoramiento Técnico',
@@ -1789,6 +1949,87 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       submittingBtn: 'Enviando...',
       errorDefault: 'No se ha podido enviar la solicitud de asesoramiento. Inténtalo de nuevo.',
       errorConnection: 'Error de conexión al enviar el asesoramiento. Comprueba tu conexión e inténtalo de nuevo.',
+    },
+    flipbook: {
+      docTitle: 'Catálogo Digital 2026 | PreparadorsEsportius S.A.',
+      toolbarSubtitle: 'Catálogo Digital Competición 2026',
+      searchPlaceholder: 'Buscar producto, marca o SKU...',
+      searchNoResults: 'Ningún producto encontrado en el catálogo',
+      indexBtn: 'Índice',
+      thumbnailsBtn: 'Vista Páginas',
+      singlePageMode: '1 Página',
+      bookSpreadMode: 'Modo Libro',
+      zoomInAria: 'Ampliar zoom',
+      zoomOutAria: 'Reducir zoom',
+      downloadPdfBtn: 'Descargar PDF',
+      generatingPdf: 'Generando PDF...',
+      fullscreenAria: 'Pantalla completa',
+      closeBtn: 'Cerrar Catálogo',
+      closeAria: 'Cerrar visor de catálogo digital',
+      firstPageAria: 'Primera página (Portada)',
+      prevPageAria: 'Página anterior',
+      nextPageAria: 'Página siguiente',
+      lastPageAria: 'Última página (Contraportada)',
+      pageWord: 'Pág.',
+      ofWord: 'de',
+      coverBadge: 'EDICIÓN OFICIAL COMPETICIÓN · 2026',
+      coverTitle: 'CATÁLOGO GENERAL RALLY & FIA 2026',
+      coverSubtitle: 'Equipamiento homologado FIA, arcos antivuelco Anexo J, chasis, frenado, escapes y electrónica de competición.',
+      coverTagline: 'MONTMELÓ · CIRCUIT DE BARCELONA-CATALUNYA',
+      coverStats: [
+        { label: 'Referencias FIA', value: '248' },
+        { label: 'Capítulos Técnicos', value: '12' },
+        { label: 'Vehículos + Universal', value: '13' },
+        { label: 'Tarifa Vigencia', value: '2026' },
+      ],
+      coverOpenBtn: 'Abrir Catálogo y Pasar Páginas',
+      brandsFeaturedLabel: 'Marcas Oficiales Distribuidas',
+      editorialTag: 'PRESENTACIÓN TÉCNICA · MONTMELÓ 2026',
+      editorialTitle: 'Ingeniería de Rally y Distribución Homologada FIA',
+      editorialP1: 'Desde 2004 junto al Circuit de Barcelona-Catalunya, PreparadorsEsportius S.A. selecciona y verifica cada componente de competición bajo las normativas vigentes del Anexo J y los boletines técnicos FIA 2026.',
+      editorialP2: 'Este catálogo editorial reúne las 248 referencias oficiales de nuestro almacén técnico para vehículos de rally modernos, copas de promoción, históricos FIA y equipamiento completo para piloto y copiloto.',
+      editorialPillarsTitle: 'Pilares Técnicos y Servicios de Taller',
+      editorialPillars: [
+        {
+          title: 'Homologaciones FIA Vigentes',
+          desc: 'Asientos 8855-2021 (10 años), arneses 8853-2016, extinción Novec 1230 y arcos Anexo J Art. 253.',
+        },
+        {
+          title: 'Stock y Envío 24/48h',
+          desc: 'Expedición exprés desde Montmeló y unidad móvil de recambios oficiales en parque de asistencia.',
+        },
+      ],
+      dynoSummaryTitle: 'Banco de Potencia 4x4 Sincronizado (1.200 CV)',
+      dynoSummaryDesc: 'Cartografías ECU/TCU personalizadas Stage 1, 2 y 3 con Anti-Lag (ALS), Launch Control y gráficas certificadas.',
+      indexEyebrow: 'SUMARIO GENERAL · EDICIÓN 2026',
+      indexTitle: 'Índice de Capítulos',
+      indexSubtitle: 'Haz clic en cualquier capítulo o página para abrir directamente esa sección del catálogo.',
+      coverEntryLabel: 'Portada Oficial 2026',
+      editorialEntryLabel: 'Presentación y Guía FIA',
+      indexEntryLabel: 'Índice General',
+      backCoverEntryLabel: 'Contraportada y Contacto',
+      chapterPrefix: 'Capítulo',
+      refsWord: 'ref.',
+      pageShort: 'Pág.',
+      runningHeaderRight: 'PREPARADORS ESPORTIUS S.A. · TARIFA 2026',
+      runningFooterNote: 'Precios orientativos sin IVA · Stock y montaje en Montmeló',
+      vatExclNote: 'sin IVA',
+      refPrefix: 'REF.',
+      backCoverTag: 'BASE TÉCNICA Y DISTRIBUCIÓN OFICIAL',
+      backCoverTitle: 'Tu escudería técnica a pie de Circuito',
+      backCoverSubtitle: 'Asesoramiento en homologaciones FIA, montaje en taller de Montmeló, asistencia en tramos y envíos exprés 24/48h.',
+      backCoverAddressLabel: 'Taller Central y Banco 4x4',
+      backCoverAddress: 'Carrer del Motorsport, Nave 14 · 08160 Montmeló (Barcelona)',
+      backCoverHoursLabel: 'Horario Taller y Recambios',
+      backCoverHours: 'Lunes a Viernes: 08:30–13:30 y 15:00–19:30 · Sábados: 09:00–13:00',
+      backCoverContactLabel: 'Atención Directa y Urgencias Rally',
+      backCoverPhone: 'Tel. Taller: +34 938 456 789',
+      backCoverEmergency: 'Urgencias Tramos: +34 670 123 456',
+      backCoverEmail: 'contacte@preparadorsesportius.cat',
+      backCoverWeb: 'www.preparadorsesportius.cat',
+      backCoverCerts: 'FIA 8855-2021 · FIA 8853-2016 · FIA 8865-2015 · Anexo J Art. 253 · ISO 9001',
+      backCoverEditionCode: 'EDICIÓN DIGITAL 2026 · REF. PE-CAT-2026',
+      backCoverDisclaimer: 'Simulación académica estudiantil sin actividad mercantil real.',
     },
     footer: {
       studentTitle: 'Aviso de Ámbito Estudiantil y Proyecto Académico',
@@ -2037,8 +2278,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         blog: 'Blog',
         contacte: 'Contact',
       },
-      assessoramentFull: 'Conseil Technique',
-      assessoramentShort: 'Conseil',
+      downloadCatalogFull: 'Télécharger Catalogue',
+      downloadCatalogShort: 'Catalogue 2026',
       cart: 'Panier',
       cartTitle: 'Voir le Panier',
       cartAria: 'Panier de produits FIA',
@@ -2489,6 +2730,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       additionalCommentsTitle: 'Commentaires Additionnels :',
       noAdditionalComments: 'Aucun commentaire additionnel.',
       qtyLabel: 'Quantité',
+      operatingWarningTitle: 'Avertissement de Fonctionnement et Vérification Technique',
+      operatingWarningP1: "En confirmant et en envoyant cette demande de commande, notre département d'ingénierie vous contactera afin de vous demander la fiche technique du véhicule (Carte Grise, Passeport Technique FIA et numéro de châssis VIN) pour vérifier et confirmer formellement la compatibilité exacte des composants.",
+      operatingWarningP2: "Cette demande constitue une pré-réservation technique et n'entraîne aucun débit ni engagement ferme de livraison tant que PreparadorsEsportius S.A. n'a pas validé le stock réel, les délais d'expédition et la conformité réglementaire.",
+      operatingWarningP3: "Une fois la compatibilité documentaire validée, vous recevrez la confirmation officielle de commande ainsi que la facture proforma correspondante. Le montage d'équipements de compétition doit être effectué par des techniciens qualifiés selon l'Annexe J de la FIA.",
     },
     assessoramentModal: {
       title: 'Demande de Conseil Technique',
@@ -2538,6 +2783,87 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       submittingBtn: 'Envoi...',
       errorDefault: "Impossible d'envoyer la demande de conseil. Réessayez.",
       errorConnection: 'Erreur de connexion. Vérifiez votre connexion internet et réessayez.',
+    },
+    flipbook: {
+      docTitle: 'Catalogue Numérique 2026 | PreparadorsEsportius S.A.',
+      toolbarSubtitle: 'Catalogue Numérique Compétition 2026',
+      searchPlaceholder: 'Rechercher produit, marque ou SKU...',
+      searchNoResults: 'Aucun produit trouvé dans le catalogue',
+      indexBtn: 'Sommaire',
+      thumbnailsBtn: 'Grille Pages',
+      singlePageMode: '1 Page',
+      bookSpreadMode: 'Mode Livre',
+      zoomInAria: 'Agrandir le zoom',
+      zoomOutAria: 'Réduire le zoom',
+      downloadPdfBtn: 'Télécharger PDF',
+      generatingPdf: 'Génération PDF...',
+      fullscreenAria: 'Plein écran',
+      closeBtn: 'Fermer Catalogue',
+      closeAria: 'Fermer la visionneuse du catalogue',
+      firstPageAria: 'Première page (Couverture)',
+      prevPageAria: 'Page précédente',
+      nextPageAria: 'Page suivante',
+      lastPageAria: 'Dernière page (Quatrième)',
+      pageWord: 'Page',
+      ofWord: 'sur',
+      coverBadge: 'ÉDITION OFFICIELLE COMPÉTITION · 2026',
+      coverTitle: 'CATALOGUE GÉNÉRAL RALLYE & FIA 2026',
+      coverSubtitle: 'Équipement homologué FIA, arceaux Annexe J, châssis, freinage, échappements et électronique de compétition.',
+      coverTagline: 'MONTMELÓ · CIRCUIT DE BARCELONA-CATALUNYA',
+      coverStats: [
+        { label: 'Références FIA', value: '248' },
+        { label: 'Chapitres Techniques', value: '12' },
+        { label: 'Véhicules + Universel', value: '13' },
+        { label: 'Tarif en Vigueur', value: '2026' },
+      ],
+      coverOpenBtn: 'Ouvrir le Catalogue et Feuilleter',
+      brandsFeaturedLabel: 'Marques Officielles Distribuées',
+      editorialTag: 'PRÉSENTATION TECHNIQUE · MONTMELÓ 2026',
+      editorialTitle: 'Ingénierie Rallye et Distribution Homologuée FIA',
+      editorialP1: "Depuis 2004 au pied du Circuit de Barcelona-Catalunya, PreparadorsEsportius S.A. sélectionne et vérifie chaque pièce de compétition selon l'Annexe J et les bulletins techniques FIA 2026.",
+      editorialP2: "Ce catalogue éditorial rassemble les 248 références officielles de notre stock technique pour voitures de rallye modernes, coupes de promotion, historiques FIA et équipement pilote/copilote.",
+      editorialPillarsTitle: 'Piliers Techniques & Atelier',
+      editorialPillars: [
+        {
+          title: 'Homologations FIA en Vigueur',
+          desc: 'Baquets 8855-2021 (10 ans), harnais 8853-2016, extinction Novec 1230 et arceaux Annexe J Art. 253.',
+        },
+        {
+          title: 'Stock & Expédition 24/48h',
+          desc: 'Envoi express depuis Montmeló et unité mobile de pièces officielles au parc d’assistance.',
+        },
+      ],
+      dynoSummaryTitle: 'Banc de Puissance 4x4 Synchronisé (1 200 ch)',
+      dynoSummaryDesc: 'Cartographies ECU/TCU sur mesure Stage 1, 2 et 3 avec Anti-Lag (ALS), Launch Control et courbes certifiées.',
+      indexEyebrow: 'SOMMAIRE GÉNÉRAL · ÉDITION 2026',
+      indexTitle: 'Index des Chapitres',
+      indexSubtitle: 'Cliquez sur un chapitre ou un numéro de page pour accéder directement à la section.',
+      coverEntryLabel: 'Couverture Officielle 2026',
+      editorialEntryLabel: 'Présentation & Guide FIA',
+      indexEntryLabel: 'Sommaire Général',
+      backCoverEntryLabel: 'Quatrième de Couverture',
+      chapterPrefix: 'Chapitre',
+      refsWord: 'réf.',
+      pageShort: 'Page',
+      runningHeaderRight: 'PREPARADORS ESPORTIUS S.A. · TARIF 2026',
+      runningFooterNote: 'Prix indicatifs HT · Stock et montage à Montmeló',
+      vatExclNote: 'HT',
+      refPrefix: 'RÉF.',
+      backCoverTag: 'BASE TECHNIQUE & DISTRIBUTION OFFICIELLE',
+      backCoverTitle: 'Votre écurie technique au pied du Circuit',
+      backCoverSubtitle: 'Conseil homologations FIA, montage en atelier à Montmeló, assistance sur spéciales et livraison express 24/48h.',
+      backCoverAddressLabel: 'Atelier Central & Banc 4x4',
+      backCoverAddress: 'Carrer del Motorsport, Bât. 14 · 08160 Montmeló (Barcelone)',
+      backCoverHoursLabel: 'Horaires Atelier & Pièces',
+      backCoverHours: 'Lundi au Vendredi : 08h30–13h30 & 15h00–19h30 · Samedi : 09h00–13h00',
+      backCoverContactLabel: 'Contact Direct & Urgences Rallye',
+      backCoverPhone: 'Tél. Atelier : +34 938 456 789',
+      backCoverEmergency: 'Urgences Spéciales : +34 670 123 456',
+      backCoverEmail: 'contacte@preparadorsesportius.cat',
+      backCoverWeb: 'www.preparadorsesportius.cat',
+      backCoverCerts: 'FIA 8855-2021 · FIA 8853-2016 · FIA 8865-2015 · Annexe J Art. 253 · ISO 9001',
+      backCoverEditionCode: 'ÉDITION NUMÉRIQUE 2026 · RÉF. PE-CAT-2026',
+      backCoverDisclaimer: 'Simulation académique étudiante sans activité commerciale réelle.',
     },
     footer: {
       studentTitle: 'Avis Cadre Étudiant & Projet Académique',
@@ -2786,8 +3112,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         blog: 'Blog',
         contacte: 'Contact',
       },
-      assessoramentFull: 'Technical Advice',
-      assessoramentShort: 'Tech Advice',
+      downloadCatalogFull: 'Download Catalog',
+      downloadCatalogShort: '2026 Catalog',
       cart: 'Cart',
       cartTitle: 'View Cart',
       cartAria: 'FIA products cart',
@@ -3238,6 +3564,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       additionalCommentsTitle: 'Additional Comments:',
       noAdditionalComments: 'No additional comments.',
       qtyLabel: 'Quantity',
+      operatingWarningTitle: 'Operating Warning & Technical Verification Notice',
+      operatingWarningP1: 'Upon confirming and submitting this order request, our engineering department will contact you to request your vehicle registration / technical specification sheet (V5C/ITV or FIA Technical Passport and chassis VIN) in order to formally verify and confirm exact component compatibility.',
+      operatingWarningP2: 'This submission constitutes a technical pre-reservation request and does not trigger any automatic charge or binding dispatch commitment until PreparadorsEsportius S.A. verifies live stock availability, manufacturer lead times, and regulatory compliance.',
+      operatingWarningP3: 'Once documentary compatibility has been approved, you will receive formal order confirmation and the corresponding proforma invoice. Competition equipment must be fitted by qualified motorsport technicians in accordance with FIA Appendix J.',
     },
     assessoramentModal: {
       title: 'Technical Consulting Request',
@@ -3287,6 +3617,87 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       submittingBtn: 'Sending...',
       errorDefault: 'Could not send the consulting request. Please try again.',
       errorConnection: 'Connection error while sending. Please check your connection and retry.',
+    },
+    flipbook: {
+      docTitle: '2026 Digital Catalog | PreparadorsEsportius S.A.',
+      toolbarSubtitle: '2026 Competition Digital Catalog',
+      searchPlaceholder: 'Search product, brand or SKU...',
+      searchNoResults: 'No matching product in catalog',
+      indexBtn: 'Index',
+      thumbnailsBtn: 'Pages Grid',
+      singlePageMode: '1 Page',
+      bookSpreadMode: 'Book View',
+      zoomInAria: 'Zoom in',
+      zoomOutAria: 'Zoom out',
+      downloadPdfBtn: 'Download PDF',
+      generatingPdf: 'Generating PDF...',
+      fullscreenAria: 'Toggle fullscreen',
+      closeBtn: 'Close Catalog',
+      closeAria: 'Close digital catalog viewer',
+      firstPageAria: 'First page (Cover)',
+      prevPageAria: 'Previous page',
+      nextPageAria: 'Next page',
+      lastPageAria: 'Last page (Back Cover)',
+      pageWord: 'Page',
+      ofWord: 'of',
+      coverBadge: 'OFFICIAL COMPETITION EDITION · 2026',
+      coverTitle: 'GENERAL RALLY & FIA CATALOG 2026',
+      coverSubtitle: 'FIA-homologated safety gear, Appendix J roll cages, chassis, brakes, exhausts and motorsport electronics.',
+      coverTagline: 'MONTMELÓ · CIRCUIT DE BARCELONA-CATALUNYA',
+      coverStats: [
+        { label: 'FIA References', value: '248' },
+        { label: 'Tech Chapters', value: '12' },
+        { label: 'Vehicles + Universal', value: '13' },
+        { label: 'Price List', value: '2026' },
+      ],
+      coverOpenBtn: 'Open Catalog & Flip Pages',
+      brandsFeaturedLabel: 'Official Distributed Brands',
+      editorialTag: 'TECHNICAL OVERVIEW · MONTMELÓ 2026',
+      editorialTitle: 'Rally Engineering & FIA-Homologated Supply',
+      editorialP1: 'Since 2004 beside Circuit de Barcelona-Catalunya, PreparadorsEsportius S.A. sources and validates every competition part under 2026 FIA Appendix J standards and technical bulletins.',
+      editorialP2: 'This editorial catalog gathers all 248 official references in our technical warehouse for modern rally cars, promotion cups, FIA historics, and full driver/co-driver safety gear.',
+      editorialPillarsTitle: 'Technical Pillars & Workshop Services',
+      editorialPillars: [
+        {
+          title: 'Valid FIA Homologations',
+          desc: '8855-2021 seats (10-year validity), 8853-2016 harnesses, Novec 1230 suppression and Appendix J Art. 253 cages.',
+        },
+        {
+          title: 'Stock & 24/48h Dispatch',
+          desc: 'Express shipping from Montmeló plus mobile spares support inside the rally service park.',
+        },
+      ],
+      dynoSummaryTitle: 'Synchronized 4WD Dyno Cell (1,200 HP)',
+      dynoSummaryDesc: 'Custom Stage 1, 2 & 3 ECU/TCU calibrations with Anti-Lag (ALS), Launch Control and dyno printouts.',
+      indexEyebrow: 'TABLE OF CONTENTS · 2026 EDITION',
+      indexTitle: 'Catalog Index',
+      indexSubtitle: 'Click any chapter or page number to jump directly to that section of the book.',
+      coverEntryLabel: 'Official 2026 Front Cover',
+      editorialEntryLabel: 'Overview & FIA Guide',
+      indexEntryLabel: 'Table of Contents',
+      backCoverEntryLabel: 'Back Cover & Contact',
+      chapterPrefix: 'Chapter',
+      refsWord: 'items',
+      pageShort: 'P.',
+      runningHeaderRight: 'PREPARADORS ESPORTIUS S.A. · 2026 PRICELIST',
+      runningFooterNote: 'Indicative prices excl. VAT · Stock & installation in Montmeló',
+      vatExclNote: 'excl. VAT',
+      refPrefix: 'REF.',
+      backCoverTag: 'TECHNICAL HQ & OFFICIAL DISTRIBUTION',
+      backCoverTitle: 'Your Motorsport Engineering Team Trackside',
+      backCoverSubtitle: 'FIA homologation consulting, Montmeló workshop installation, rally stage service and 24/48h express dispatch.',
+      backCoverAddressLabel: 'Central Workshop & 4WD Dyno',
+      backCoverAddress: 'Carrer del Motorsport, Nau 14 · 08160 Montmeló (Barcelona)',
+      backCoverHoursLabel: 'Workshop & Parts Hours',
+      backCoverHours: 'Mon–Fri: 08:30–13:30 & 15:00–19:30 · Sat: 09:00–13:00',
+      backCoverContactLabel: 'Direct Desk & Rally Emergency',
+      backCoverPhone: 'Workshop Tel: +34 938 456 789',
+      backCoverEmergency: 'Stage Support: +34 670 123 456',
+      backCoverEmail: 'contacte@preparadorsesportius.cat',
+      backCoverWeb: 'www.preparadorsesportius.cat',
+      backCoverCerts: 'FIA 8855-2021 · FIA 8853-2016 · FIA 8865-2015 · Appendix J Art. 253 · ISO 9001',
+      backCoverEditionCode: 'DIGITAL EDITION 2026 · REF. PE-CAT-2026',
+      backCoverDisclaimer: 'Student academic simulation with no real commercial activity.',
     },
     footer: {
       studentTitle: 'Student Academic Project Notice',

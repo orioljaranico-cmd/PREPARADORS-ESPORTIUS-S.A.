@@ -660,3 +660,210 @@ export async function generateProductPdf(product: ProductItem): Promise<void> {
   const safeSku = product.sku.replace(/[^a-zA-Z0-9_-]/g, '_');
   doc.save(`FitxaTecnica_${safeSku}_2026.pdf`);
 }
+
+export interface FullCatalogPdfCategory {
+  number: string;
+  label: string;
+  shortDesc: string;
+  products: ProductItem[];
+}
+
+export interface FullCatalogPdfOptions {
+  coverTitle: string;
+  coverSubtitle: string;
+  editionLabel: string;
+  indexTitle: string;
+  backTitle: string;
+  backAddress: string;
+  backContact: string;
+  fileName: string;
+  categories: FullCatalogPdfCategory[];
+}
+
+export async function generateFullCatalogPdf(options: FullCatalogPdfOptions): Promise<void> {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const marginX = 14;
+  const contentWidth = pageWidth - marginX * 2;
+  const logo = await loadImageAsDataUrl('/assets/aistudio/logo_final_nobg.png', 'image/png');
+
+  // --- PAGE 1: COVER ---
+  doc.setFillColor(17, 18, 21);
+  doc.rect(0, 0, pageWidth, pageHeight, 'F');
+  doc.setFillColor(225, 6, 0);
+  doc.rect(0, 0, pageWidth, 8, 'F');
+  doc.setFillColor(255, 209, 0);
+  doc.rect(0, 8, pageWidth, 2, 'F');
+
+  if (logo) {
+    const ratio = Math.min(48 / logo.width, 32 / logo.height);
+    doc.addImage(logo.dataUrl, 'PNG', marginX, 24, logo.width * ratio, logo.height * ratio);
+  }
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(255, 209, 0);
+  doc.text('PREPARADORS ESPORTIUS S.A.', marginX, 72);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(28);
+  doc.setTextColor(255, 255, 255);
+  const coverLines = doc.splitTextToSize(sanitizePdfText(options.coverTitle.toUpperCase()), contentWidth);
+  doc.text(coverLines, marginX, 94);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(12);
+  doc.setTextColor(209, 213, 219);
+  const subLines = doc.splitTextToSize(sanitizePdfText(options.coverSubtitle), contentWidth);
+  doc.text(subLines, marginX, 122);
+
+  doc.setFillColor(225, 6, 0);
+  doc.rect(marginX, 146, 56, 1.5, 'F');
+
+  const totalProducts = options.categories.reduce((acc, c) => acc + c.products.length, 0);
+  doc.setFont('courier', 'bold');
+  doc.setFontSize(10);
+  doc.setTextColor(255, 209, 0);
+  doc.text(sanitizePdfText(`${options.editionLabel} · ${totalProducts} PRODUCTS · 12 CHAPTERS`), marginX, 160);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(156, 163, 175);
+  doc.text(sanitizePdfText(options.backAddress), marginX, pageHeight - 28);
+  doc.text(sanitizePdfText(options.backContact), marginX, pageHeight - 22);
+
+  // --- PAGE 2: INDEX ---
+  doc.addPage();
+  drawCorporateHeader(doc, logo, 'EDITION', '2026');
+  let y = 52;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(16);
+  doc.setTextColor(17, 18, 21);
+  doc.text(sanitizePdfText(options.indexTitle.toUpperCase()), marginX, y);
+  y += 10;
+
+  options.categories.forEach((cat, idx) => {
+    doc.setFillColor(idx % 2 === 0 ? 248 : 255, idx % 2 === 0 ? 249 : 255, idx % 2 === 0 ? 250 : 255);
+    doc.setDrawColor(225, 228, 232);
+    doc.rect(marginX, y, contentWidth, 14, 'FD');
+
+    doc.setFillColor(225, 6, 0);
+    doc.rect(marginX, y, 10, 14, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(255, 255, 255);
+    doc.text(cat.number, marginX + 5, y + 8.5, { align: 'center' });
+
+    doc.setTextColor(17, 18, 21);
+    doc.setFontSize(10);
+    doc.text(sanitizePdfText(cat.label), marginX + 14, y + 6);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(75, 85, 99);
+    doc.text(sanitizePdfText(cat.shortDesc), marginX + 14, y + 11);
+
+    doc.setFont('courier', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(180, 83, 9);
+    doc.text(`${cat.products.length} ref.`, pageWidth - marginX - 4, y + 8.5, { align: 'right' });
+
+    y += 16;
+  });
+
+  // --- CATEGORY PRODUCT PAGES ---
+  for (const cat of options.categories) {
+    doc.addPage();
+    drawCorporateHeader(doc, logo, 'CHAPTER', cat.number);
+    y = 48;
+
+    doc.setFillColor(17, 18, 21);
+    doc.rect(marginX, y, contentWidth, 13, 'F');
+    doc.setFillColor(225, 6, 0);
+    doc.rect(marginX, y, 3, 13, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(255, 255, 255);
+    doc.text(sanitizePdfText(`${cat.number}. ${cat.label.toUpperCase()}`), marginX + 6, y + 8.2);
+    y += 17;
+
+    for (let i = 0; i < cat.products.length; i++) {
+      const p = cat.products[i];
+      const descLines = doc.splitTextToSize(sanitizePdfText(p.shortDesc), contentWidth - 40);
+      const rowH = Math.max(18, 12 + descLines.length * 3.6);
+
+      if (y + rowH > pageHeight - 20) {
+        doc.addPage();
+        drawCorporateHeader(doc, logo, 'CHAPTER', cat.number);
+        y = 48;
+      }
+
+      doc.setFillColor(i % 2 === 0 ? 255 : 248, i % 2 === 0 ? 255 : 249, i % 2 === 0 ? 255 : 251);
+      doc.setDrawColor(220, 224, 230);
+      doc.setLineWidth(0.25);
+      doc.rect(marginX, y, contentWidth, rowH, 'FD');
+
+      doc.setFont('courier', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(225, 6, 0);
+      doc.text(sanitizePdfText(`${p.brand} · ${p.sku} · ${p.fiaStandard}`), marginX + 3, y + 4.8);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(17, 18, 21);
+      doc.text(sanitizePdfText(p.name).slice(0, 72), marginX + 3, y + 9.2);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
+      doc.setTextColor(75, 85, 99);
+      doc.text(descLines, marginX + 3, y + 13.4);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(17, 18, 21);
+      doc.text(sanitizePdfText(`${p.priceEstimate.toLocaleString('ca-ES')} EUR`), pageWidth - marginX - 3, y + 9, {
+        align: 'right',
+      });
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(6.8);
+      doc.setTextColor(107, 114, 128);
+      doc.text(sanitizePdfText(p.fiaStandard).slice(0, 22), pageWidth - marginX - 3, y + 13.5, {
+        align: 'right',
+      });
+
+      y += rowH + 2;
+    }
+  }
+
+  // --- FINAL PAGE: BACK COVER ---
+  doc.addPage();
+  doc.setFillColor(17, 18, 21);
+  doc.rect(0, 0, pageWidth, pageHeight, 'F');
+  doc.setFillColor(225, 6, 0);
+  doc.rect(0, pageHeight - 8, pageWidth, 8, 'F');
+  if (logo) {
+    const ratio = Math.min(44 / logo.width, 30 / logo.height);
+    doc.addImage(logo.dataUrl, 'PNG', pageWidth / 2 - (logo.width * ratio) / 2, 70, logo.width * ratio, logo.height * ratio);
+  }
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.setTextColor(255, 255, 255);
+  doc.text('PREPARADORS ESPORTIUS S.A.', pageWidth / 2, 118, { align: 'center' });
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(255, 209, 0);
+  doc.text(sanitizePdfText(options.backTitle), pageWidth / 2, 128, { align: 'center' });
+  doc.setTextColor(209, 213, 219);
+  doc.setFontSize(9.5);
+  doc.text(sanitizePdfText(options.backAddress), pageWidth / 2, 145, { align: 'center' });
+  doc.text(sanitizePdfText(options.backContact), pageWidth / 2, 152, { align: 'center' });
+
+  doc.save(options.fileName);
+}

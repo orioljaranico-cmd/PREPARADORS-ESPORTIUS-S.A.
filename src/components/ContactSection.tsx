@@ -13,11 +13,11 @@ import {
   Check,
   Loader2,
   FileDown,
-  ShoppingBag,
   Trash2,
   Plus,
   Minus,
-  ArrowRight
+  ArrowRight,
+  AlertTriangle
 } from 'lucide-react';
 import { generateFormPdf } from '../utils/pdfGenerator';
 import { TermsOfUseModal } from './TermsOfUseModal';
@@ -590,30 +590,129 @@ export const ContactSection: React.FC<Props> = ({
                   onSubmit={handleSubmit}
                   className="space-y-4"
                 >
-                  {/* Visual Cart Confirmation Block when cartItems > 0 */}
+                  {/* Row 1: Nom & Empresa */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldName} <span className="text-[#E10600]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="nom"
+                        required
+                        placeholder={t.contact.placeholderName}
+                        value={formData.nom}
+                        onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldCompany} <span className="text-[#E10600]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="empresa"
+                        required
+                        placeholder={t.contact.placeholderCompany}
+                        value={formData.empresa}
+                        onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Correu & Telèfon */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldEmail} <span className="text-[#E10600]">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        placeholder={t.contact.placeholderEmail}
+                        value={formData.correu}
+                        onChange={(e) => setFormData({ ...formData, correu: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldPhone}
+                      </label>
+                      <input
+                        type="tel"
+                        name="telefon"
+                        placeholder={t.contact.placeholderPhone}
+                        value={formData.telefon}
+                        onChange={(e) => setFormData({ ...formData, telefon: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Disciplina & Tipus Consulta */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldCategory}
+                      </label>
+                      <select
+                        name="disciplina"
+                        value={formData.disciplina}
+                        onChange={(e) => setFormData({ ...formData, disciplina: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
+                      >
+                        {t.contact.disciplines.map((d) => (
+                          <option key={d.value} value={d.value}>
+                            {d.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
+                        {t.contact.fieldRequestType}
+                      </label>
+                      <select
+                        name="tipusConsulta"
+                        value={formData.tipusConsulta}
+                        onChange={(e) => setFormData({ ...formData, tipusConsulta: e.target.value })}
+                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
+                      >
+                        {t.contact.requestTypes.map((r) => (
+                          <option key={r.value} value={r.value}>
+                            {r.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Visual Cart Confirmation Block below Category/Discipline and above Additional Comments */}
                   {hasCartItems && (
                     <div className="bg-[#FFFFFF] border border-[#CBD2DC] rounded-xl p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#CBD2DC]">
-                        <div className="flex items-center gap-2.5">
-                          <div className="p-2 bg-[#E10600] text-[#FFFFFF] rounded-lg shrink-0">
-                            <ShoppingBag className="w-4 h-4" />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-xs sm:text-sm font-bold font-heading text-[#111215] uppercase">
+                              {t.contact.cartSummaryTitle}
+                            </h4>
+                            <span className="px-2 py-0.5 rounded bg-[#E4E7EC] border border-[#CBD2DC] text-[10px] font-mono font-bold text-[#111215]">
+                              {totalQty}{' '}
+                              {totalQty === 1
+                                ? t.contact.cartItemsSingular
+                                : t.contact.cartItemsPlural}
+                            </span>
                           </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <h4 className="text-xs sm:text-sm font-bold font-heading text-[#111215] uppercase">
-                                {t.contact.cartSummaryTitle}
-                              </h4>
-                              <span className="px-2 py-0.5 rounded bg-[#E4E7EC] border border-[#CBD2DC] text-[10px] font-mono font-bold text-[#111215]">
-                                {totalQty}{' '}
-                                {totalQty === 1
-                                  ? t.contact.cartItemsSingular
-                                  : t.contact.cartItemsPlural}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[#4B5563]">
-                              {t.contact.cartSummarySubtitle}
-                            </p>
-                          </div>
+                          <p className="text-[11px] text-[#4B5563]">
+                            {t.contact.cartSummarySubtitle}
+                          </p>
                         </div>
 
                         {onExploreCatalog && (
@@ -741,110 +840,6 @@ export const ContactSection: React.FC<Props> = ({
                     </div>
                   )}
 
-                  {/* Row 1: Nom & Empresa */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldName} <span className="text-[#E10600]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="nom"
-                        required
-                        placeholder={t.contact.placeholderName}
-                        value={formData.nom}
-                        onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldCompany} <span className="text-[#E10600]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name="empresa"
-                        required
-                        placeholder={t.contact.placeholderCompany}
-                        value={formData.empresa}
-                        onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 2: Correu & Telèfon */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldEmail} <span className="text-[#E10600]">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        required
-                        placeholder={t.contact.placeholderEmail}
-                        value={formData.correu}
-                        onChange={(e) => setFormData({ ...formData, correu: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldPhone}
-                      </label>
-                      <input
-                        type="tel"
-                        name="telefon"
-                        placeholder={t.contact.placeholderPhone}
-                        value={formData.telefon}
-                        onChange={(e) => setFormData({ ...formData, telefon: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 3: Disciplina & Tipus Consulta */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldCategory}
-                      </label>
-                      <select
-                        name="disciplina"
-                        value={formData.disciplina}
-                        onChange={(e) => setFormData({ ...formData, disciplina: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
-                      >
-                        {t.contact.disciplines.map((d) => (
-                          <option key={d.value} value={d.value}>
-                            {d.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                        {t.contact.fieldRequestType}
-                      </label>
-                      <select
-                        name="tipusConsulta"
-                        value={formData.tipusConsulta}
-                        onChange={(e) => setFormData({ ...formData, tipusConsulta: e.target.value })}
-                        className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
-                      >
-                        {t.contact.requestTypes.map((r) => (
-                          <option key={r.value} value={r.value}>
-                            {r.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
                   {/* Field: Comentaris addicionals / Consulta Operativa */}
                   <div>
                     <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
@@ -870,6 +865,21 @@ export const ContactSection: React.FC<Props> = ({
                       onChange={(e) => setFormData({ ...formData, consulta: e.target.value })}
                       className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors resize-y"
                     />
+                  </div>
+
+                  {/* Formal Operating Warning Box above Terms Checkbox */}
+                  <div className="bg-[#FFFFFF] border border-[#CBD2DC] border-l-4 border-l-[#E10600] rounded-xl p-3.5 sm:p-4 space-y-2">
+                    <div className="flex items-center gap-2 text-[#111215]">
+                      <AlertTriangle className="w-4 h-4 text-[#E10600] shrink-0" />
+                      <h4 className="text-xs font-bold uppercase tracking-wider font-heading">
+                        {t.contact.operatingWarningTitle}
+                      </h4>
+                    </div>
+                    <div className="space-y-1.5 text-[11px] leading-relaxed text-[#374151]">
+                      <p>{t.contact.operatingWarningP1}</p>
+                      <p>{t.contact.operatingWarningP2}</p>
+                      <p className="font-medium text-[#111215]">{t.contact.operatingWarningP3}</p>
+                    </div>
                   </div>
 
                   {/* Privacy check notice */}

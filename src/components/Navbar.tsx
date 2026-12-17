@@ -5,7 +5,7 @@ import {
   ShoppingBag, 
   PhoneCall, 
   ChevronRight,
-  Wrench
+  BookOpen
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { LanguageSelector } from './LanguageSelector';
@@ -15,7 +15,7 @@ interface Props {
   onNavigate: (sectionId: string) => void;
   cartCount: number;
   onOpenCart: () => void;
-  onOpenAssessorament: () => void;
+  onOpenCatalogBook: () => void;
 }
 
 export const Navbar: React.FC<Props> = ({
@@ -23,7 +23,7 @@ export const Navbar: React.FC<Props> = ({
   onNavigate,
   cartCount,
   onOpenCart,
-  onOpenAssessorament
+  onOpenCatalogBook
 }) => {
   const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -118,17 +118,17 @@ export const Navbar: React.FC<Props> = ({
             })}
           </nav>
 
-          {/* Action Tools: Assessorament CTA, Cart, Language Selector & Mobile Menu Toggle */}
+          {/* Action Tools: Download Digital Catalog CTA, Cart, Language Selector & Mobile Menu Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {/* Quick Assessorament Tècnic CTA (Tablet md+ & Desktop) */}
+              {/* Digital Catalog Book Mode CTA (Tablet md+ & Desktop) */}
               <button
-                onClick={onOpenAssessorament}
+                onClick={onOpenCatalogBook}
                 className="hidden md:inline-flex h-10 px-2.5 xl:px-3.5 rounded-md bg-[#E10600] hover:bg-[#C40500] border border-transparent text-[#FFFFFF] text-xs font-bold uppercase tracking-wider items-center justify-center gap-2 transition-colors cursor-pointer group whitespace-nowrap"
               >
-                <Wrench className="w-4 h-4 text-[#FFFFFF] group-hover:rotate-12 transition-transform shrink-0" />
-                <span className="hidden xl:inline">{t.navbar.assessoramentFull}</span>
-                <span className="inline xl:hidden">{t.navbar.assessoramentShort}</span>
+                <BookOpen className="w-4 h-4 text-[#FFFFFF] group-hover:scale-110 transition-transform shrink-0" />
+                <span className="hidden xl:inline">{t.navbar.downloadCatalogFull}</span>
+                <span className="inline xl:hidden">{t.navbar.downloadCatalogShort}</span>
               </button>
 
               {/* FIA Quote Cart Button */}
@@ -196,12 +196,12 @@ export const Navbar: React.FC<Props> = ({
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenAssessorament();
+                onOpenCatalogBook();
               }}
               className="w-full py-3 rounded-lg bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider text-center flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Wrench className="w-4 h-4" />
-              {t.navbar.assessoramentFull}
+              <BookOpen className="w-4 h-4" />
+              {t.navbar.downloadCatalogFull}
             </button>
             <div className="flex items-center justify-center gap-2 text-xs text-[#4B5563] pt-1">
               <PhoneCall className="w-3.5 h-3.5 text-[#B45309]" />

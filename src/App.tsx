@@ -15,7 +15,7 @@ import { Footer } from './components/Footer';
 import { TechnicalModal } from './components/TechnicalModal';
 import { QuoteCartDrawer, CartItem } from './components/QuoteCartDrawer';
 import { LegalModals, LegalModalType } from './components/LegalModals';
-import { AssessoramentModal } from './components/AssessoramentModal';
+import { CatalogFlipbookViewer } from './components/CatalogFlipbookViewer';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ProductItem } from './data/mockData';
 import { CheckCircle2 } from 'lucide-react';
@@ -56,22 +56,30 @@ function AppContent() {
   const [selectedProductForModal, setSelectedProductForModal] = useState<ProductItem | null>(null);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
-  const [isAssessoramentOpen, setIsAssessoramentOpen] = useState<boolean>(false);
+  const [isCatalogBookOpen, setIsCatalogBookOpen] = useState<boolean>(() =>
+    window.location.pathname.toLowerCase().includes('/cataleg-2026')
+  );
   const [legalModalType, setLegalModalType] = useState<LegalModalType>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Sync URL on initial mount and handle browser back/forward navigation
   useEffect(() => {
+    const isBookUrl = window.location.pathname.toLowerCase().includes('/cataleg-2026');
     const initialTab = resolveTabFromPath(window.location.pathname);
     setActiveSection(initialTab);
+    setIsCatalogBookOpen(isBookUrl);
     if (window.location.pathname === '/' || window.location.pathname === '') {
       window.history.replaceState({ tab: initialTab }, '', ROUTE_PATHS[initialTab]);
     }
 
     const handlePopState = () => {
-      const nextTab = resolveTabFromPath(window.location.pathname);
-      setActiveSection(nextTab);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const nextIsBook = window.location.pathname.toLowerCase().includes('/cataleg-2026');
+      setIsCatalogBookOpen(nextIsBook);
+      if (!nextIsBook) {
+        const nextTab = resolveTabFromPath(window.location.pathname);
+        setActiveSection(nextTab);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -86,11 +94,27 @@ function AppContent() {
   const handleNavigate = (sectionId: string) => {
     const tabId = (sectionId in ROUTE_PATHS ? sectionId : 'inici') as PageTabId;
     const targetPath = ROUTE_PATHS[tabId];
+    setIsCatalogBookOpen(false);
     setActiveSection(tabId);
     if (window.location.pathname !== targetPath) {
       window.history.pushState({ tab: tabId }, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCatalogBook = () => {
+    setIsCatalogBookOpen(true);
+    if (window.location.pathname !== '/cataleg-2026') {
+      window.history.pushState({ tab: activeSection, catalogBook: true }, '', '/cataleg-2026');
+    }
+  };
+
+  const handleCloseCatalogBook = () => {
+    setIsCatalogBookOpen(false);
+    const targetPath = ROUTE_PATHS[activeSection];
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ tab: activeSection }, '', targetPath);
+    }
   };
 
   const showToast = (msg: string) => {
@@ -155,7 +179,7 @@ function AppContent() {
         onNavigate={handleNavigate}
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenAssessorament={() => setIsAssessoramentOpen(true)}
+        onOpenCatalogBook={handleOpenCatalogBook}
       />
 
       {/* Main Content Area: Dedicated Page per Header Tab */}
@@ -173,7 +197,7 @@ function AppContent() {
             onOpenSpecsModal={(product) => setSelectedProductForModal(product)}
             onAddToCart={handleAddToCart}
             cartProductIds={cartProductIds}
-            onConsultEngineer={() => setIsAssessoramentOpen(true)}
+            onConsultEngineer={() => handleNavigate('contacte')}
           />
         )}
 
@@ -223,10 +247,10 @@ function AppContent() {
         onClose={() => setLegalModalType(null)}
       />
 
-      {/* Assessorament Tècnic Modal (Formspree) */}
-      <AssessoramentModal
-        isOpen={isAssessoramentOpen}
-        onClose={() => setIsAssessoramentOpen(false)}
+      {/* Interactive Book-Mode Digital Catalog 2026 (Flipsnack-style) */}
+      <CatalogFlipbookViewer
+        isOpen={isCatalogBookOpen}
+        onClose={handleCloseCatalogBook}
       />
 
       {/* Temporary Feedback Notification Toast */}
