@@ -14,9 +14,13 @@ import {
   AlertTriangle,
   FileDown,
   Loader2,
+  ZoomIn,
 } from 'lucide-react';
 import { ProductItem } from '../data/mockData';
 import { generateProductPdf } from '../utils/pdfGenerator';
+import { ProductImageLightbox } from './ProductImageLightbox';
+import { useLanguage } from '../i18n/LanguageContext';
+import { translateProduct } from '../i18n/translateProduct';
 
 interface Props {
   product: ProductItem | null;
@@ -25,15 +29,24 @@ interface Props {
 }
 
 export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote }) => {
+  const { lang, t } = useLanguage();
+  const numberLocale = lang === 'en' ? 'en-GB' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'ca-ES';
   const [isGeneratingPdf, setIsGeneratingPdf] = React.useState(false);
+  const [isImageZoomed, setIsImageZoomed] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsImageZoomed(false);
+  }, [product]);
 
   if (!product) return null;
+
+  const localizedProduct = translateProduct(product, lang);
 
   const handleDownloadPdf = async () => {
     if (isGeneratingPdf) return;
     setIsGeneratingPdf(true);
     try {
-      await generateProductPdf(product);
+      await generateProductPdf(localizedProduct);
     } finally {
       setIsGeneratingPdf(false);
     }
@@ -50,27 +63,27 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
         <div className="px-6 py-5 bg-[#E4E7EC] border-b border-[#CBD2DC] flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4B5563]">
-              <span className="font-semibold text-[#E10600]">{product.brand}</span>
+              <span className="font-semibold text-[#E10600]">{localizedProduct.brand}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-[#111215]">{product.sku}</span>
+              <span className="font-mono text-[#111215]">{localizedProduct.sku}</span>
               <span aria-hidden="true">·</span>
-              <span>{product.categoryLabel}</span>
+              <span>{localizedProduct.categoryLabel}</span>
               <span aria-hidden="true">·</span>
-              <span className={product.tier === 'pro' ? 'text-[#E10600] font-semibold' : 'text-[#B45309] font-semibold'}>
-                {product.tierLabel}
+              <span className={localizedProduct.tier === 'pro' ? 'text-[#E10600] font-semibold' : 'text-[#B45309] font-semibold'}>
+                {localizedProduct.tierLabel}
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold font-heading text-[#111215] mt-1 leading-snug">
-              {product.name}
+              {localizedProduct.name}
             </h3>
             <p className="text-xs font-mono text-[#4B5563] mt-1">
-              Norma FIA: <span className="text-[#B45309] font-semibold">{product.fiaStandard}</span> · Ref: {product.homologationNumber}
+              {t.technicalModal.fiaStandardPrefix} <span className="text-[#B45309] font-semibold">{localizedProduct.fiaStandard}</span> · {t.technicalModal.refPrefix} {localizedProduct.homologationNumber}
             </p>
           </div>
           <button
             onClick={onClose}
             className="p-2 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] transition-colors shrink-0 cursor-pointer"
-            aria-label="Tancar finestra"
+            aria-label={t.technicalModal.closeAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -81,47 +94,58 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
           {/* Top Overview */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-[#E4E7EC] p-4 rounded-xl border border-[#CBD2DC]">
             <div className="md:col-span-1">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full aspect-[4/3] object-cover rounded-lg border border-[#CBD2DC] bg-[#FFFFFF]"
-              />
+              <button
+                type="button"
+                onClick={() => setIsImageZoomed(true)}
+                className="group/img relative w-full block cursor-zoom-in rounded-lg overflow-hidden border border-[#CBD2DC] bg-[#FFFFFF] focus:outline-none"
+                aria-label={`${t.technicalModal.zoomAriaPrefix} ${localizedProduct.name}`}
+                title={t.technicalModal.zoomTitle}
+              >
+                <img
+                  src={localizedProduct.image}
+                  alt={localizedProduct.name}
+                  className="w-full aspect-[4/3] object-cover group-hover/img:scale-105 transition-transform duration-300"
+                />
+                <span className="absolute bottom-2 right-2 p-1.5 rounded bg-[#F4F5F7] border border-[#CBD2DC] text-[#111215] opacity-0 group-hover/img:opacity-100 transition-opacity shadow-sm">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
+              </button>
               <div className="mt-3 flex items-center justify-center gap-1.5 text-xs">
-                {product.streetLegal ? (
+                {localizedProduct.streetLegal ? (
                   <span className="text-[#111215] flex items-center gap-1.5 font-medium text-center">
                     <CheckCircle2 className="w-4 h-4 text-[#B45309] shrink-0" />
-                    <span>{product.streetLegalLabel}</span>
+                    <span>{localizedProduct.streetLegalLabel}</span>
                   </span>
                 ) : (
                   <span className="text-[#B45309] flex items-center gap-1.5 font-medium text-center">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
-                    <span>{product.streetLegalLabel}</span>
+                    <span>{localizedProduct.streetLegalLabel}</span>
                   </span>
                 )}
               </div>
             </div>
 
             <div className="md:col-span-2 space-y-3">
-              <p className="text-[#4B5563] text-sm leading-relaxed">{product.fullDesc}</p>
+              <p className="text-[#4B5563] text-sm leading-relaxed">{localizedProduct.fullDesc}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
                 <div className="bg-[#FFFFFF] p-2.5 rounded-lg border border-[#CBD2DC]">
                   <span className="text-[#4B5563] flex items-center gap-1.5 mb-0.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#B45309]" /> Vigència Homologació
+                    <Calendar className="w-3.5 h-3.5 text-[#B45309]" /> {t.technicalModal.validityLabel}
                   </span>
-                  <span className="text-[#111215] font-medium">{product.validity}</span>
+                  <span className="text-[#111215] font-medium">{localizedProduct.validity}</span>
                 </div>
                 <div className="bg-[#FFFFFF] p-2.5 rounded-lg border border-[#CBD2DC]">
                   <span className="text-[#4B5563] flex items-center gap-1.5 mb-0.5">
-                    <Scale className="w-3.5 h-3.5 text-[#B45309]" /> Pes Verificat
+                    <Scale className="w-3.5 h-3.5 text-[#B45309]" /> {t.technicalModal.weightLabel}
                   </span>
-                  <span className="text-[#111215] font-medium font-mono">{product.weight}</span>
+                  <span className="text-[#111215] font-medium font-mono">{localizedProduct.weight}</span>
                 </div>
                 <div className="bg-[#FFFFFF] p-2.5 rounded-lg border border-[#CBD2DC] sm:col-span-2">
                   <span className="text-[#4B5563] flex items-center gap-1.5 mb-0.5">
-                    <Layers className="w-3.5 h-3.5 text-[#B45309]" /> Materials & Construcció
+                    <Layers className="w-3.5 h-3.5 text-[#B45309]" /> {t.technicalModal.materialsHeading}
                   </span>
-                  <span className="text-[#111215] font-medium">{product.material}</span>
+                  <span className="text-[#111215] font-medium">{localizedProduct.material}</span>
                 </div>
               </div>
             </div>
@@ -131,18 +155,18 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-[#E4E7EC] border border-[#CBD2DC] space-y-2">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] flex items-center gap-1.5">
-                {product.isUniversal ? (
+                {localizedProduct.isUniversal ? (
                   <>
-                    <ShieldCheck className="w-4 h-4 text-[#B45309]" /> Aplicació Universal (No depèn del cotxe)
+                    <ShieldCheck className="w-4 h-4 text-[#B45309]" /> {t.technicalModal.compatLabel}
                   </>
                 ) : (
                   <>
-                    <Car className="w-4 h-4 text-[#E10600]" /> Vehicles Compatibles
+                    <Car className="w-4 h-4 text-[#E10600]" /> {t.technicalModal.compatLabel}
                   </>
                 )}
               </h4>
               <ul className="space-y-1 text-xs text-[#111215]">
-                {product.compatibility.map((car, idx) => (
+                {localizedProduct.compatibility.map((car, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="text-[#E10600] font-bold">•</span>
                     <span>{car}</span>
@@ -153,28 +177,28 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
 
             <div className="p-4 rounded-xl bg-[#E4E7EC] border border-[#CBD2DC] space-y-2">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-[#B45309]" /> Enviament i Lliurament
+                <Truck className="w-4 h-4 text-[#B45309]" /> {t.technicalModal.logisticsHeading}
               </h4>
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Termini estimat:</span>
-                  <span className="text-[#111215] font-semibold">{product.shipping.deliveryTime}</span>
+                  <span className="text-[#4B5563]">{t.technicalModal.deliveryTimeLabel}:</span>
+                  <span className="text-[#111215] font-semibold">{localizedProduct.shipping.deliveryTime}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Cost enviament:</span>
+                  <span className="text-[#4B5563]">{t.technicalModal.shippingCostLabel}:</span>
                   <span className="text-[#111215] font-mono font-semibold">
-                    {product.shipping.cost} €{' '}
-                    {product.shipping.freeFrom ? `(Gratuït > ${product.shipping.freeFrom} €)` : ''}
+                    {localizedProduct.shipping.cost} €{' '}
+                    {localizedProduct.shipping.freeFrom ? `(${t.technicalModal.freeFromPrefix} ${localizedProduct.shipping.freeFrom} €)` : ''}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Agència:</span>
-                  <span className="text-[#111215]">{product.shipping.carrier}</span>
+                  <span className="text-[#4B5563]">{t.technicalModal.carrierLabel}:</span>
+                  <span className="text-[#111215]">{localizedProduct.shipping.carrier}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Estoc Assistència:</span>
+                  <span className="text-[#4B5563]">Stock:</span>
                   <span className="text-[#B45309] font-semibold">
-                    {product.inStockParcAssistencia ? 'Disponible immediat' : 'Fabricació sota comanda'}
+                    {localizedProduct.inStockParcAssistencia ? t.catalog.inStockFast : t.catalog.madeToOrder}
                   </span>
                 </div>
               </div>
@@ -184,10 +208,10 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
           {/* Technical Specifications Table */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#4B5563] flex items-center gap-2 mb-3">
-              <FileText className="w-4 h-4 text-[#E10600]" /> Característiques Tècniques
+              <FileText className="w-4 h-4 text-[#E10600]" /> {t.technicalModal.specsHeading}
             </h4>
             <div className="border border-[#CBD2DC] rounded-xl overflow-hidden bg-[#FFFFFF] divide-y divide-[#CBD2DC] text-sm">
-              {product.technicalSpecs.map((spec, idx) => (
+              {localizedProduct.technicalSpecs.map((spec, idx) => (
                 <div key={idx} className="flex flex-col sm:flex-row justify-between py-2.5 px-4 gap-1">
                   <span className="text-[#4B5563] font-medium text-xs sm:text-sm">{spec.label}</span>
                   <span className="text-[#111215] font-mono tabular-nums text-xs sm:text-sm sm:text-right font-semibold">
@@ -200,8 +224,8 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
 
           {/* Disciplines */}
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563]">
-            <span className="font-semibold text-[#111215]">Disciplines aptes:</span>
-            <span>{product.disciplines.join(' · ')}</span>
+            <span className="font-semibold text-[#111215]">{t.technicalModal.disciplinesLabel}:</span>
+            <span>{localizedProduct.disciplines.join(' · ')}</span>
           </div>
 
           {/* Price Strip */}
@@ -211,19 +235,15 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
                 <Award className="w-6 h-6" />
               </div>
               <div className="text-xs">
-                <p className="font-semibold text-[#111215]">Documentació Oficial PreparadorsEsportius S.A.</p>
+                <p className="font-semibold text-[#111215]">PreparadorsEsportius S.A.</p>
                 <p className="text-[#4B5563]">
-                  S’entrega amb certificat FIA/ECE o dossier tècnic corresponents segons la peça.
+                  FIA / ECE {localizedProduct.fiaStandard} · {localizedProduct.homologationNumber}
                 </p>
               </div>
             </div>
             <div className="sm:text-right shrink-0">
-              <span className="text-xs text-[#4B5563] block">Preu unitari (sense IVA)</span>
               <span className="text-xl font-bold font-mono tabular-nums text-[#E10600]">
-                {product.priceEstimate.toLocaleString('ca-ES')} €
-              </span>
-              <span className="text-[10px] font-mono text-[#4B5563] block mt-0.5">
-                Preus actualitzats al 2026
+                {localizedProduct.priceEstimate.toLocaleString(numberLocale)} €
               </span>
             </div>
           </div>
@@ -233,7 +253,7 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
         <div className="px-6 py-4 bg-[#E4E7EC] border-t border-[#CBD2DC] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-[#4B5563] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
-            <span>Verificat per enginyers d’homologació</span>
+            <span>FIA · {localizedProduct.fiaStandard}</span>
           </p>
           <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
             <button
@@ -241,7 +261,7 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
               onClick={onClose}
               className="px-4 py-2 text-sm text-[#4B5563] hover:text-[#111215] rounded-lg border border-[#CBD2DC] bg-[#F4F5F7] hover:bg-[#D5DAE2] transition-colors w-full sm:w-auto cursor-pointer"
             >
-              Tancar
+              {t.technicalModal.closeBtn}
             </button>
             <button
               type="button"
@@ -252,29 +272,34 @@ export const TechnicalModal: React.FC<Props> = ({ product, onClose, onAddToQuote
               {isGeneratingPdf ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Generant PDF...</span>
+                  <span>{t.technicalModal.generatingPdf}</span>
                 </>
               ) : (
                 <>
                   <FileDown className="w-4 h-4" />
-                  <span>Descarregar Fitxa PDF</span>
+                  <span>{t.technicalModal.downloadPdfBtn}</span>
                 </>
               )}
             </button>
             <button
               type="button"
               onClick={() => {
-                onAddToQuote(product);
+                onAddToQuote(localizedProduct);
                 onClose();
               }}
               className="px-5 py-2 text-sm font-semibold text-[#FFFFFF] bg-[#E10600] hover:bg-[#C40500] rounded-lg flex items-center justify-center gap-2 transition-colors w-full sm:w-auto cursor-pointer whitespace-nowrap"
             >
               <Send className="w-4 h-4" />
-              <span>Afegir a la Cistella</span>
+              <span>{t.technicalModal.addToCartBtn}</span>
             </button>
           </div>
         </div>
       </div>
+
+      <ProductImageLightbox
+        product={isImageZoomed ? localizedProduct : null}
+        onClose={() => setIsImageZoomed(false)}
+      />
     </div>
   );
 };

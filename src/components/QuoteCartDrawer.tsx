@@ -1,6 +1,8 @@
 import React from 'react';
-import { X, Trash2, Send, ShoppingBag, ShieldCheck, ArrowRight, Check } from 'lucide-react';
+import { X, Trash2, ShoppingBag, ShieldCheck, ArrowRight } from 'lucide-react';
 import { ProductItem } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { translateProduct } from '../i18n/translateProduct';
 
 export interface CartItem {
   product: ProductItem;
@@ -28,6 +30,9 @@ export const QuoteCartDrawer: React.FC<Props> = ({
   onClearCart,
   onExploreCatalog
 }) => {
+  const { lang, t } = useLanguage();
+  const numberLocale = lang === 'en' ? 'en-GB' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'ca-ES';
+
   if (!isOpen) return null;
 
   const subtotal = items.reduce((acc, item) => acc + item.product.priceEstimate * item.quantity, 0);
@@ -48,17 +53,17 @@ export const QuoteCartDrawer: React.FC<Props> = ({
             </div>
             <div>
               <h3 className="font-bold font-heading text-lg text-[#111215]">
-                Cistella
+                {t.cartDrawer.title}
               </h3>
               <p className="text-xs text-[#4B5563]">
-                {items.length} {items.length === 1 ? 'component seleccionat' : 'components seleccionats'}
+                {items.length} {items.length === 1 ? t.cartDrawer.singularItem : t.cartDrawer.pluralItems}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
             className="p-2 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] transition-colors cursor-pointer"
-            aria-label="Tancar panell"
+            aria-label={t.cartDrawer.closeAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -72,10 +77,10 @@ export const QuoteCartDrawer: React.FC<Props> = ({
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h4 className="text-base font-semibold text-[#111215] mb-1">
-                La cistella és buida
+                {t.cartDrawer.emptyTitle}
               </h4>
               <p className="text-xs text-[#4B5563] max-w-xs mx-auto mb-6">
-                Afegeix accessoris o recanvis des del catàleg a la teva cistella tècnica de ral·li.
+                {t.cartDrawer.emptyDesc}
               </p>
               <button
                 onClick={() => {
@@ -84,63 +89,66 @@ export const QuoteCartDrawer: React.FC<Props> = ({
                 }}
                 className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] bg-[#E10600] hover:bg-[#C40500] rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
-                Explorar Catàleg <ArrowRight className="w-3.5 h-3.5" />
+                {t.cartDrawer.exploreCatalog} <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           ) : (
-            items.map((item) => (
-              <div
-                key={item.product.id}
-                className="bg-[#E4E7EC] p-3.5 rounded-xl border border-[#CBD2DC] flex gap-3"
-              >
-                <img
-                  src={item.product.image}
-                  alt={item.product.name}
-                  referrerPolicy="no-referrer"
-                  className="w-16 h-16 rounded-lg object-cover border border-[#CBD2DC] bg-[#FFFFFF] shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start justify-between gap-1">
-                    <h5 className="text-xs font-semibold text-[#111215] line-clamp-1">
-                      {item.product.name}
-                    </h5>
-                    <button
-                      onClick={() => onRemoveItem(item.product.id)}
-                      className="text-[#4B5563] hover:text-[#E10600] p-1 cursor-pointer"
-                      title="Eliminar"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  <span className="text-[10px] text-[#B45309] font-mono font-semibold block truncate">
-                    {item.product.fiaStandard} · {item.product.shipping.deliveryTime}
-                  </span>
-                  
-                  <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#CBD2DC]">
-                    <div className="flex items-center gap-2 bg-[#FFFFFF] border border-[#CBD2DC] rounded px-1.5 py-0.5 text-xs">
+            items.map((item) => {
+              const localized = translateProduct(item.product, lang);
+              return (
+                <div
+                  key={item.product.id}
+                  className="bg-[#E4E7EC] p-3.5 rounded-xl border border-[#CBD2DC] flex gap-3"
+                >
+                  <img
+                    src={localized.image}
+                    alt={localized.name}
+                    referrerPolicy="no-referrer"
+                    className="w-16 h-16 rounded-lg object-cover border border-[#CBD2DC] bg-[#FFFFFF] shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-1">
+                      <h5 className="text-xs font-semibold text-[#111215] line-clamp-1">
+                        {localized.name}
+                      </h5>
                       <button
-                        onClick={() => onUpdateQty(item.product.id, -1)}
-                        className="text-[#4B5563] hover:text-[#111215] px-1 font-bold cursor-pointer"
-                        title="Restar unitat"
+                        onClick={() => onRemoveItem(item.product.id)}
+                        className="text-[#4B5563] hover:text-[#E10600] p-1 cursor-pointer"
+                        title={t.cartDrawer.removeTitle}
                       >
-                        -
-                      </button>
-                      <span className="font-mono tabular-nums text-[#111215] font-medium">{item.quantity}</span>
-                      <button
-                        onClick={() => onUpdateQty(item.product.id, 1)}
-                        className="text-[#4B5563] hover:text-[#111215] px-1 font-bold cursor-pointer"
-                        title="Sumar unitat"
-                      >
-                        +
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <span className="text-xs font-bold font-mono tabular-nums text-[#111215]">
-                      {(item.product.priceEstimate * item.quantity).toLocaleString('ca-ES')} €
+                    <span className="text-[10px] text-[#B45309] font-mono font-semibold block truncate">
+                      {localized.fiaStandard} · {localized.shipping.deliveryTime}
                     </span>
+                    
+                    <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#CBD2DC]">
+                      <div className="flex items-center gap-2 bg-[#FFFFFF] border border-[#CBD2DC] rounded px-1.5 py-0.5 text-xs">
+                        <button
+                          onClick={() => onUpdateQty(item.product.id, -1)}
+                          className="text-[#4B5563] hover:text-[#111215] px-1 font-bold cursor-pointer"
+                          title={t.cartDrawer.minusTitle}
+                        >
+                          -
+                        </button>
+                        <span className="font-mono tabular-nums text-[#111215] font-medium">{item.quantity}</span>
+                        <button
+                          onClick={() => onUpdateQty(item.product.id, 1)}
+                          className="text-[#4B5563] hover:text-[#111215] px-1 font-bold cursor-pointer"
+                          title={t.cartDrawer.plusTitle}
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="text-xs font-bold font-mono tabular-nums text-[#111215]">
+                        {(localized.priceEstimate * item.quantity).toLocaleString(numberLocale)} €
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
@@ -149,16 +157,16 @@ export const QuoteCartDrawer: React.FC<Props> = ({
           <div className="p-4 border-t border-[#CBD2DC] bg-[#E4E7EC] space-y-3">
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-[#4B5563]">
-                <span>Subtotal estimat</span>
-                <span className="font-mono tabular-nums">{subtotal.toLocaleString('ca-ES')} €</span>
+                <span>{t.cartDrawer.subtotal}</span>
+                <span className="font-mono tabular-nums">{subtotal.toLocaleString(numberLocale)} €</span>
               </div>
               <div className="flex justify-between text-[#4B5563]">
-                <span>IVA reglamentari (21%)</span>
-                <span className="font-mono tabular-nums">{iva.toLocaleString('ca-ES')} €</span>
+                <span>{t.cartDrawer.vat}</span>
+                <span className="font-mono tabular-nums">{iva.toLocaleString(numberLocale)} €</span>
               </div>
               <div className="flex justify-between text-[#111215] font-bold text-sm pt-1 border-t border-[#CBD2DC]">
-                <span>Total Estimació</span>
-                <span className="font-mono tabular-nums text-[#E10600]">{total.toLocaleString('ca-ES')} €</span>
+                <span>{t.cartDrawer.totalEstimate}</span>
+                <span className="font-mono tabular-nums text-[#E10600]">{total.toLocaleString(numberLocale)} €</span>
               </div>
             </div>
 
@@ -166,9 +174,9 @@ export const QuoteCartDrawer: React.FC<Props> = ({
               <button
                 onClick={onClearCart}
                 className="py-2.5 px-3 text-xs text-[#4B5563] hover:text-[#111215] rounded-lg border border-[#CBD2DC] bg-[#F4F5F7] hover:bg-[#D5DAE2] transition-colors cursor-pointer"
-                title="Buidar selecció"
+                title={t.cartDrawer.clearTitle}
               >
-                Buidar
+                {t.cartDrawer.clearBtn}
               </button>
               <button
                 onClick={() => {
@@ -177,13 +185,13 @@ export const QuoteCartDrawer: React.FC<Props> = ({
                 }}
                 className="flex-1 py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#E10600] hover:bg-[#C40500] rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                Tramitar amb Formulari <ArrowRight className="w-4 h-4" />
+                {t.cartDrawer.proceedBtn} <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             <p className="text-[10px] text-[#4B5563] text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3 h-3 text-[#B45309]" />
-              Preu sense compromís. Validat pel nostre equip d'enginyers.
+              {t.cartDrawer.disclaimer}
             </p>
           </div>
         )}

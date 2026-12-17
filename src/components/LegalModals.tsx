@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Shield, FileText, Cookie } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export type LegalModalType = 'avis-legal' | 'privacitat' | 'cookies' | 'estudiantil' | null;
 
@@ -9,79 +10,71 @@ interface Props {
 }
 
 export const LegalModals: React.FC<Props> = ({ type, onClose }) => {
+  const { t } = useLanguage();
   if (!type) return null;
 
   const contentMap: Record<NonNullable<LegalModalType>, { title: string; icon?: React.ReactNode; body: React.ReactNode }> = {
     'estudiantil': {
-      title: "Declaració de Projecte Acadèmic Estudiantil",
+      title: t.legalModals.estudiantil.title,
       body: (
         <div className="space-y-4 text-sm text-[#4B5563] leading-relaxed">
           <div className="p-4 bg-[#E4E7EC] border border-[#CBD2DC] rounded-xl text-[#111215]">
-            <h4 className="font-bold text-base text-[#111215] mb-1">Avís d'Ús Estrictament Acadèmic</h4>
+            <h4 className="font-bold text-base text-[#111215] mb-1">{t.legalModals.estudiantil.boxTitle}</h4>
             <p className="text-[#4B5563]">
-              Aquest lloc web correspon a un exercici pràctic desenvolupat dins l'àmbit formatiu i estudiantil de desenvolupament frontend amb tecnologies React i Tailwind CSS.
+              {t.legalModals.estudiantil.boxBody}
             </p>
           </div>
           <p>
-            <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong> és una marca fictícia creada únicament per a simular un entorn corporatiu i d'e-commerce tècnic de motorsport i accessoris de ral·li homologats per la FIA.
+            {t.legalModals.estudiantil.pBeforeBrand ? `${t.legalModals.estudiantil.pBeforeBrand} ` : ''}
+            <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong>{' '}
+            {t.legalModals.estudiantil.pAfterBrand}
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#4B5563]">
-            <li>No s'efectuen transaccions monetàries reals ni comandes vinculants.</li>
-            <li>Els preus, referències i fitxes són purament il·lustratius basats en normatives públiques esportives.</li>
-            <li>No es recull ni es comercialitza informació personal a tercers amb finalitats publicitàries.</li>
-            <li>Els logotips i mencions a la FIA (Fédération Internationale de l'Automobile), RFEDA o FCA es fan com a referència esportiva contextual de caràcter educatiu.</li>
+            {t.legalModals.estudiantil.bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
           </ul>
         </div>
       )
     },
     'avis-legal': {
-      title: "Avís Legal Fictici (Entorn Acadèmic)",
+      title: t.legalModals.avisLegal.title,
       icon: <FileText className="w-6 h-6 text-[#B45309]" />,
       body: (
         <div className="space-y-3 text-sm text-[#4B5563] leading-relaxed">
           <p>
-            En compliment de l'article 10 de la Llei 34/2002, de serveis de la societat de la informació i comerç electrònic (LSSI), s'informa que aquest portal web és una demostració d'aprenentatge.
+            {t.legalModals.avisLegal.p1}
           </p>
           <div className="bg-[#E4E7EC] p-3 rounded-lg border border-[#CBD2DC] font-mono text-xs text-[#4B5563] space-y-1">
-            <p><strong className="text-[#111215]">Raó Social:</strong> PreparadorsEsportius S.A. (Fictícia)</p>
-            <p><strong className="text-[#111215]">NIF / CIF:</strong> A-08998877 (Exemple acadèmic)</p>
-            <p><strong className="text-[#111215]">Domicili Social:</strong> Carrer del Motorsport 14, 08160 Montmeló (Barcelona)</p>
-            <p><strong className="text-[#111215]">Contacte:</strong> contacte@preparadorsesportius.cat</p>
+            <p><strong className="text-[#111215]">{t.legalModals.avisLegal.companyLabel}</strong> {t.legalModals.avisLegal.companyValue}</p>
+            <p><strong className="text-[#111215]">{t.legalModals.avisLegal.nifLabel}</strong> {t.legalModals.avisLegal.nifValue}</p>
+            <p><strong className="text-[#111215]">{t.legalModals.avisLegal.addressLabel}</strong> {t.legalModals.avisLegal.addressValue}</p>
+            <p><strong className="text-[#111215]">{t.legalModals.avisLegal.contactLabel}</strong> contacte@preparadorsesportius.cat</p>
           </div>
           <p className="text-xs text-[#4B5563]">
-            La propietat intel·lectual dels dissenys i la programació pertany a l'estudiant i creador del projecte. Les imatges s'utilitzen amb finalitats formatives.
+            {t.legalModals.avisLegal.p2}
           </p>
         </div>
       )
     },
     'privacitat': {
-      title: "Política de Privacitat Fictícia",
+      title: t.legalModals.privacitat.title,
       icon: <Shield className="w-6 h-6 text-[#B45309]" />,
       body: (
         <div className="space-y-3 text-sm text-[#4B5563] leading-relaxed">
-          <p>
-            D'acord amb el Reglament General de Protecció de Dades (RGPD UE 2016/679) i la LOPDGDD 3/2018:
-          </p>
-          <p>
-            Les dades introduïdes en els formularis de contacte i configurador de pressupost es processen localment al navegador com a simulació funcional i no s'emmagatzemen en bases de dades permanents amb finalitats de venda.
-          </p>
-          <p className="text-xs text-[#4B5563]">
-            Podeu exercir qualsevol dret d'accés, rectificació o cancel·lació enviant una petició simulada a través del nostre formulari de contacte.
-          </p>
+          <p>{t.legalModals.privacitat.p1}</p>
+          <p>{t.legalModals.privacitat.p2}</p>
+          <p className="text-xs text-[#4B5563]">{t.legalModals.privacitat.p3}</p>
         </div>
       )
     },
     'cookies': {
-      title: "Política de Cookies",
+      title: t.legalModals.cookies.title,
       icon: <Cookie className="w-6 h-6 text-[#B45309]" />,
       body: (
         <div className="space-y-3 text-sm text-[#4B5563] leading-relaxed">
-          <p>
-            Aquest lloc web utilitza exclusivament cookies tècniques i d'emmagatzematge local (LocalStorage) estrictament necessàries per a mantenir la selecció del carretó de pressupost i les preferències d'interfície.
-          </p>
-          <p className="text-xs text-[#4B5563]">
-            No s'utilitzen cookies de seguiment de tercers, publicitat comportamental ni perfilat comercial. Podeu esborrar l'estat en qualsevol moment netejant la memòria cau del vostre navegador.
-          </p>
+          <p>{t.legalModals.cookies.p1}</p>
+          <p className="text-xs text-[#4B5563]">{t.legalModals.cookies.p2}</p>
         </div>
       )
     }
@@ -109,7 +102,7 @@ export const LegalModals: React.FC<Props> = ({ type, onClose }) => {
           <button
             onClick={onClose}
             className="p-1.5 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] transition-colors cursor-pointer"
-            aria-label="Tancar"
+            aria-label={t.legalModals.closeAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -124,7 +117,7 @@ export const LegalModals: React.FC<Props> = ({ type, onClose }) => {
             onClick={onClose}
             className="px-5 py-2 text-sm font-semibold text-[#FFFFFF] bg-[#E10600] hover:bg-[#C40500] rounded-lg transition-colors cursor-pointer"
           >
-            D'acord, tancar
+            {t.legalModals.closeBtn}
           </button>
         </div>
       </div>

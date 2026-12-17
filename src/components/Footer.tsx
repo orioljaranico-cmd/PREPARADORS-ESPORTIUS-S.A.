@@ -1,22 +1,17 @@
 import React from 'react';
 import { 
-  Flame, 
-  ShieldCheck, 
   MapPin, 
   Phone, 
   Mail, 
   AlertCircle, 
-  Award, 
   ChevronRight, 
-  FileText, 
-  ExternalLink,
-  Shield,
   Send,
   Loader2,
   FileDown
 } from 'lucide-react';
 import { LegalModalType } from './LegalModals';
 import { generateFormPdf } from '../utils/pdfGenerator';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkajwbz';
 
@@ -26,6 +21,10 @@ interface Props {
 }
 
 export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
+  const { lang, t } = useLanguage();
+  const dateLocale =
+    lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : lang === 'en' ? 'en-GB' : 'ca-ES';
+
   const [newsletterEmail, setNewsletterEmail] = React.useState('');
   const [subscribedData, setSubscribedData] = React.useState<{
     refCode: string;
@@ -66,14 +65,14 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
         const data = await response.json().catch(() => null);
         const errorMsg =
           data?.errors?.map((err: { message?: string }) => err.message).filter(Boolean).join(', ') ||
-          "No s'ha pogut completar la subscripció. Torna-ho a provar.";
+          t.footer.newsletterErrorDefault;
         setSubmitError(errorMsg);
         return;
       }
 
       setSubscribedData({
         refCode,
-        date: new Date().toLocaleDateString('ca-ES', {
+        date: new Date().toLocaleDateString(dateLocale, {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -84,7 +83,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
       });
       setNewsletterEmail('');
     } catch {
-      setSubmitError('Error de connexió en enviar la subscripció.');
+      setSubmitError(t.footer.newsletterErrorConnection);
     } finally {
       setIsSubmitting(false);
     }
@@ -95,18 +94,17 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
     setIsGeneratingPdf(true);
     try {
       await generateFormPdf({
-        title: 'Comprovant de Subscripció als Butlletins Tècnics FIA',
-        subtitle: "Confirmació d'alta al servei d'alertes d'homologació i reglamentació de ral·li.",
+        title: t.footer.newsletterTitle,
+        subtitle: t.footer.newsletterDesc,
         referenceCode: subscribedData.refCode,
         submittedAt: subscribedData.date,
-        formType: 'Butlletins Tècnics FIA',
+        formType: t.footer.newsletterTitle,
         fields: [
-          { label: 'Correu Subscrit', value: subscribedData.email },
-          { label: 'Estat', value: 'Actiu - Alertes FIA i Reglamentació 2026/2027' },
+          { label: t.assessoramentModal.fieldEmail, value: subscribedData.email },
+          { label: 'FIA', value: t.footer.brandTagline },
         ],
-        messageLabel: 'Informació del Servei',
-        messageBody:
-          "Rebràs notificacions tècniques sobre actualitzacions d'homologació FIA, caducitats d'equipament de seguretat i novetats reglamentàries de ral·lis.",
+        messageLabel: t.footer.newsletterTitle,
+        messageBody: t.footer.newsletterDesc,
         fileName: `PreparadorsEsportius_${subscribedData.refCode}.pdf`,
       });
     } finally {
@@ -126,10 +124,10 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
             </span>
             <div>
               <p className="text-xs sm:text-sm font-semibold text-[#111215]">
-                Avís d'Àmbit Estudiantil & Projecte Acadèmic
+                {t.footer.studentTitle}
               </p>
               <p className="text-[11px] text-[#4B5563]">
-                Aquesta és una web de prova fictícia generada exclusivament per a finalitats d'aprenentatge i avaluació acadèmica en desenvolupament frontend (React + Tailwind CSS).
+                {t.footer.studentDesc}
               </p>
             </div>
           </div>
@@ -137,7 +135,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
             onClick={() => onOpenLegal('estudiantil')}
             className="px-3.5 py-1.5 rounded-lg bg-[#E4E7EC] hover:bg-[#D5DAE2] text-xs font-semibold text-[#111215] border border-[#CBD2DC] transition-colors shrink-0 cursor-pointer"
           >
-            Veure Declaració Acadèmica
+            {t.footer.viewDeclaration}
           </button>
         </div>
       </div>
@@ -161,13 +159,13 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                   Preparadors<span className="text-[#E10600]">Esportius</span>
                 </span>
                 <span className="text-[10px] font-mono text-[#B45309] block font-semibold">
-                  S.A. · Motorsport & FIA Homologation
+                  {t.footer.brandTagline}
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-[#4B5563] leading-relaxed">
-              Especialistes en la distribució d'accessoris homologats per la FIA, construcció d'arcs de seguretat sota l'Annex J de l'Art. 253 i posada a punt en banc de potència 4x4 per a vehicles de competició de ral·li.
+              {t.footer.brandDesc}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2">
@@ -178,7 +176,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                 RFEDA / FCA
               </span>
               <span className="text-[10px] font-mono bg-[#F4F5F7] border border-[#CBD2DC] px-2 py-1 rounded text-[#111215] font-semibold">
-                ISO 9001 TÈCNIC
+                {t.footer.badgeIso}
               </span>
             </div>
           </div>
@@ -186,15 +184,15 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
           {/* Column 2: Navigation Links (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
-              Seccions Web
+              {t.footer.sectionsTitle}
             </h4>
             <ul className="space-y-2 text-xs">
               {[
-                { id: 'inici', path: '/inici', label: 'Inici' },
-                { id: 'cataleg', path: '/cataleg', label: 'Catàleg' },
-                { id: 'quisom', path: '/quisom', label: 'Qui Som' },
-                { id: 'blog', path: '/blog', label: 'Blog & Butlletins' },
-                { id: 'contacte', path: '/contacte', label: 'Contacte i Taller' },
+                { id: 'inici', path: '/inici', label: t.footer.sectionLabels.inici },
+                { id: 'cataleg', path: '/cataleg', label: t.footer.sectionLabels.cataleg },
+                { id: 'quisom', path: '/quisom', label: t.footer.sectionLabels.quisom },
+                { id: 'blog', path: '/blog', label: t.footer.sectionLabels.blog },
+                { id: 'contacte', path: '/contacte', label: t.footer.sectionLabels.contacte },
               ].map((item) => (
                 <li key={item.id}>
                   <a
@@ -215,12 +213,12 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
           {/* Column 3: Contact Recap (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
-              Oficina i Atenció
+              {t.footer.officeTitle}
             </h4>
             <div className="space-y-2.5 text-xs text-[#4B5563]">
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#E10600] shrink-0 mt-0.5" />
-                <span>Carrer del Motorsport 14, 08160 Montmeló (Barcelona)</span>
+                <span>{t.footer.address}</span>
               </p>
               <p className="flex items-center gap-2 font-mono text-[#111215]">
                 <Phone className="w-4 h-4 text-[#B45309] shrink-0" />
@@ -231,7 +229,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                 <span className="break-all">contacte@preparadorsesportius.cat</span>
               </p>
               <p className="text-[11px] text-[#4B5563] pt-1 border-t border-[#CBD2DC]">
-                Horari: Dl a Dv 08:00 - 19:30 h
+                {t.footer.hours}
               </p>
             </div>
           </div>
@@ -239,10 +237,10 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
           {/* Column 4: Newsletter & Bulletins (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#111215] font-heading">
-              Butlletins Tècnics FIA
+              {t.footer.newsletterTitle}
             </h4>
             <p className="text-xs text-[#4B5563]">
-              Rep alertes immediates sobre canvis d'homologació, caducitat de baquets i novetats de reglament de ral·li.
+              {t.footer.newsletterDesc}
             </p>
 
             <form
@@ -256,7 +254,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                   type="email"
                   name="email"
                   required
-                  placeholder="el-teu-correu@escuderia.cat"
+                  placeholder={t.footer.newsletterPlaceholder}
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-lg px-3 py-2 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
@@ -270,12 +268,12 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 text-[#FFFFFF] animate-spin" />
-                    <span>Enviant...</span>
+                    <span>{t.footer.newsletterSending}</span>
                   </>
                 ) : (
                   <>
                     <Send className="w-3.5 h-3.5 text-[#FFFFFF]" />
-                    <span>Subscriure's a Novetats Tècniques</span>
+                    <span>{t.footer.newsletterBtn}</span>
                   </>
                 )}
               </button>
@@ -290,7 +288,7 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
             {subscribedData && (
               <div className="p-2.5 rounded-lg bg-[#F4F5F7] border border-[#CBD2DC] space-y-2">
                 <p className="text-[11px] text-[#B45309] font-mono font-semibold">
-                  ✓ Sol·licitud enviada! Ref: {subscribedData.refCode}
+                  {t.footer.newsletterSuccessPrefix} {subscribedData.refCode}
                 </p>
                 <button
                   type="button"
@@ -301,12 +299,12 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
                   {isGeneratingPdf ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Generant PDF...</span>
+                      <span>{t.footer.newsletterGeneratingPdf}</span>
                     </>
                   ) : (
                     <>
                       <FileDown className="w-3.5 h-3.5" />
-                      <span>Descarregar Resguard PDF</span>
+                      <span>{t.footer.newsletterDownloadPdf}</span>
                     </>
                   )}
                 </button>
@@ -324,33 +322,33 @@ export const Footer: React.FC<Props> = ({ onOpenLegal, onNavigate }) => {
               onClick={() => onOpenLegal('avis-legal')}
               className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
-              Avís Legal (Fictici)
+              {t.footer.legalNotice}
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('privacitat')}
               className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
-              Política de Privacitat
+              {t.footer.privacyPolicy}
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('cookies')}
               className="hover:text-[#111215] underline decoration-[#CBD2DC] transition-colors cursor-pointer"
             >
-              Política de Cookies
+              {t.footer.cookiePolicy}
             </button>
             <span>·</span>
             <button
               onClick={() => onOpenLegal('estudiantil')}
               className="text-[#B45309] hover:underline font-semibold transition-colors cursor-pointer"
             >
-              Avís Estudiantil
+              {t.footer.studentNotice}
             </button>
           </div>
 
           <div className="text-center md:text-right font-mono text-[11px] text-[#4B5563]">
-            © 2026 PreparadorsEsportius S.A. — Web de prova per a projecte acadèmic estudiantil.
+            {t.footer.copyright}
           </div>
         </div>
 

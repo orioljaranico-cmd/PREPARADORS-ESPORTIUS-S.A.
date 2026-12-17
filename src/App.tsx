@@ -19,6 +19,8 @@ import { AssessoramentModal } from './components/AssessoramentModal';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ProductItem } from './data/mockData';
 import { CheckCircle2 } from 'lucide-react';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { translateProduct } from './i18n/translateProduct';
 
 export type PageTabId = 'inici' | 'cataleg' | 'quisom' | 'blog' | 'contacte';
 
@@ -28,14 +30,6 @@ const ROUTE_PATHS: Record<PageTabId, string> = {
   quisom: '/quisom',
   blog: '/blog',
   contacte: '/contacte',
-};
-
-const PAGE_TITLES: Record<PageTabId, string> = {
-  inici: 'Inici | PreparadorsEsportius S.A. — Enginyeria de Ral·lis i FIA',
-  cataleg: 'Catàleg | PreparadorsEsportius S.A.',
-  quisom: 'Qui Som | PreparadorsEsportius S.A.',
-  blog: 'Blog Tècnic FIA | PreparadorsEsportius S.A.',
-  contacte: 'Contacte i Taller | PreparadorsEsportius S.A.',
 };
 
 function resolveTabFromPath(pathname: string): PageTabId {
@@ -54,7 +48,8 @@ function resolveTabFromPath(pathname: string): PageTabId {
   return 'inici';
 }
 
-export default function App() {
+function AppContent() {
+  const { lang, t } = useLanguage();
   const [activeSection, setActiveSection] = useState<PageTabId>(() =>
     resolveTabFromPath(window.location.pathname)
   );
@@ -63,7 +58,6 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isAssessoramentOpen, setIsAssessoramentOpen] = useState<boolean>(false);
   const [legalModalType, setLegalModalType] = useState<LegalModalType>(null);
-  const [inquiryPrefill, setInquiryPrefill] = useState<string>('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Sync URL on initial mount and handle browser back/forward navigation
@@ -84,10 +78,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update browser tab title when switching pages
+  // Update browser tab title when switching pages or language
   useEffect(() => {
-    document.title = PAGE_TITLES[activeSection];
-  }, [activeSection]);
+    document.title = t.pageTitles[activeSection];
+  }, [activeSection, t]);
 
   const handleNavigate = (sectionId: string) => {
     const tabId = (sectionId in ROUTE_PATHS ? sectionId : 'inici') as PageTabId;
@@ -107,6 +101,7 @@ export default function App() {
   };
 
   const handleAddToCart = (product: ProductItem) => {
+    const localized = translateProduct(product, lang);
     setCartItems(prev => {
       const existing = prev.find(item => item.product.id === product.id);
       if (existing) {
@@ -116,7 +111,7 @@ export default function App() {
       }
       return [...prev, { product, quantity: 1 }];
     });
-    showToast(`"${product.name.slice(0, 32)}..." afegit a la cistella`);
+    showToast(`"${localized.name.slice(0, 32)}..." ${t.toast.addedToCartSuffix}`);
   };
 
   const handleUpdateQty = (productId: string, delta: number) => {
@@ -142,13 +137,6 @@ export default function App() {
   };
 
   const handleProceedToForm = () => {
-    if (cartItems.length > 0) {
-      const itemsList = cartItems
-        .map(i => `- ${i.quantity}x ${i.product.name} (Homol: ${i.product.fiaStandard})`)
-        .join('\n');
-      const text = `Petició de Pressupost FIA per als següents accessoris seleccionats:\n${itemsList}\n\nSi us plau, envieu-nos disponibilitat al taller de Montmeló i pressupost tancat.`;
-      setInquiryPrefill(text);
-    }
     handleNavigate('contacte');
   };
 
@@ -194,7 +182,13 @@ export default function App() {
         {activeSection === 'blog' && <BlogSection />}
 
         {activeSection === 'contacte' && (
-          <ContactSection initialInquiryText={inquiryPrefill} />
+          <ContactSection
+            cartItems={cartItems}
+            onUpdateCartQty={handleUpdateQty}
+            onRemoveCartItem={handleRemoveFromCart}
+            onClearCart={handleClearCart}
+            onExploreCatalog={() => handleNavigate('cataleg')}
+          />
         )}
       </main>
 
@@ -247,5 +241,13 @@ export default function App() {
       <CookieConsentBanner onOpenCookiePolicy={() => setLegalModalType('cookies')} />
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

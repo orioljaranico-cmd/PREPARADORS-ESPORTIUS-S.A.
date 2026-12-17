@@ -9,6 +9,7 @@ import {
   FileDown
 } from 'lucide-react';
 import { generateFormPdf } from '../utils/pdfGenerator';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkajwbz';
 
@@ -18,6 +19,10 @@ interface Props {
 }
 
 export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
+  const { lang, t } = useLanguage();
+  const dateLocale =
+    lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : lang === 'en' ? 'en-GB' : 'ca-ES';
+
   const [formData, setFormData] = useState({
     nom: '',
     correu: '',
@@ -70,8 +75,8 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
           referencia: refCode,
           nom: formData.nom,
           email: formData.correu,
-          telefon: formData.telefon || 'No especificat',
-          vehicle: formData.vehicle || 'No especificat',
+          telefon: formData.telefon || '-',
+          vehicle: formData.vehicle || '-',
           disciplina: formData.disciplina,
           areaAssessorament: formData.area,
           consultaAssessorament: formData.missatge,
@@ -82,14 +87,14 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
         const data = await response.json().catch(() => null);
         const errorMsg =
           data?.errors?.map((err: { message?: string }) => err.message).filter(Boolean).join(', ') ||
-          "No s'ha pogut enviar la sol·licitud d'assessorament. Torna-ho a provar.";
+          t.assessoramentModal.errorDefault;
         setSubmitError(errorMsg);
         return;
       }
 
       setSubmittedData({
         refCode,
-        date: new Date().toLocaleDateString('ca-ES', {
+        date: new Date().toLocaleDateString(dateLocale, {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -98,14 +103,14 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
         }),
         nom: formData.nom,
         correu: formData.correu,
-        telefon: formData.telefon || 'No especificat',
-        vehicle: formData.vehicle || 'No especificat',
+        telefon: formData.telefon || '-',
+        vehicle: formData.vehicle || '-',
         disciplina: formData.disciplina,
         area: formData.area,
         missatge: formData.missatge,
       });
     } catch {
-      setSubmitError("Error de connexió en enviar l'assessorament. Comprova la teva connexió i torna-ho a provar.");
+      setSubmitError(t.assessoramentModal.errorConnection);
     } finally {
       setIsSubmitting(false);
     }
@@ -116,20 +121,20 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
     setIsGeneratingPdf(true);
     try {
       await generateFormPdf({
-        title: "Resguard d'Assessorament Tècnic Personalitzat",
-        subtitle: "Comprovant oficial de consulta d'enginyeria motorsport i preparació de vehicle.",
+        title: t.assessoramentModal.title,
+        subtitle: t.assessoramentModal.subtitle,
         referenceCode: submittedData.refCode,
         submittedAt: submittedData.date,
-        formType: 'Assessorament Tècnic',
+        formType: t.assessoramentModal.title,
         fields: [
-          { label: 'Nom i Cognoms', value: submittedData.nom },
-          { label: 'Correu Electrònic', value: submittedData.correu },
-          { label: 'Telèfon de Contacte', value: submittedData.telefon },
-          { label: 'Vehicle / Model', value: submittedData.vehicle },
-          { label: 'Categoria / Disciplina', value: submittedData.disciplina },
-          { label: "Àrea d'Assessorament", value: submittedData.area },
+          { label: t.assessoramentModal.fieldName, value: submittedData.nom },
+          { label: t.assessoramentModal.fieldEmail, value: submittedData.correu },
+          { label: t.assessoramentModal.fieldPhone, value: submittedData.telefon },
+          { label: t.assessoramentModal.fieldVehicle, value: submittedData.vehicle },
+          { label: t.assessoramentModal.fieldDiscipline, value: submittedData.disciplina },
+          { label: t.assessoramentModal.fieldArea, value: submittedData.area },
         ],
-        messageLabel: "Detall de la Consulta d'Assessorament",
+        messageLabel: t.assessoramentModal.fieldMessage,
         messageBody: submittedData.missatge,
         fileName: `PreparadorsEsportius_${submittedData.refCode}.pdf`,
       });
@@ -165,16 +170,16 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
         <div className="px-6 py-5 border-b border-[#CBD2DC] flex items-start justify-between gap-4 bg-[#E4E7EC]">
           <div>
             <h3 id="assessorament-modal-title" className="text-lg sm:text-xl font-bold font-heading text-[#111215]">
-              Sol·licitud d'Assessorament Tècnic
+              {t.assessoramentModal.title}
             </h3>
             <p className="text-xs text-[#4B5563] mt-1">
-              Explica'ns quin cotxe prepares i rebràs orientació directa dels nostres enginyers sobre homologació FIA, xassís i posada a punt.
+              {t.assessoramentModal.subtitle}
             </p>
           </div>
           <button
             onClick={onClose}
             className="p-2 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] transition-colors shrink-0 cursor-pointer"
-            aria-label="Tancar assessorament"
+            aria-label={t.assessoramentModal.closeAria}
           >
             <X className="w-5 h-5" />
           </button>
@@ -190,35 +195,35 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-[#111215] bg-[#FFD100] px-2 py-0.5 rounded font-bold">
-                    Assessorament Sol·licitat
+                    {t.assessoramentModal.successBadge}
                   </span>
                   <h4 className="text-lg font-bold text-[#111215] font-heading mt-1">
-                    Gràcies, {submittedData.nom}!
+                    {t.assessoramentModal.successThanks} {submittedData.nom}!
                   </h4>
                 </div>
               </div>
 
               <div className="p-3.5 bg-[#FFFFFF] rounded-lg border border-[#CBD2DC] text-xs font-mono space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Referència:</span>
+                  <span className="text-[#4B5563]">{t.assessoramentModal.refLabel}</span>
                   <span className="text-[#E10600] font-bold">{submittedData.refCode}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Data de Registre:</span>
+                  <span className="text-[#4B5563]">{t.assessoramentModal.dateLabel}</span>
                   <span className="text-[#111215]">{submittedData.date}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Àrea tècnica:</span>
+                  <span className="text-[#4B5563]">{t.assessoramentModal.areaLabel}</span>
                   <span className="text-[#111215]">{submittedData.area}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#4B5563]">Vehicle:</span>
+                  <span className="text-[#4B5563]">{t.assessoramentModal.vehicleLabel}</span>
                   <span className="text-[#111215]">{submittedData.vehicle}</span>
                 </div>
               </div>
 
               <p className="text-xs text-[#4B5563]">
-                Hem rebut correctament la teva consulta d'assessorament tècnic. Un enginyer especialista en la teva categoria contactarà amb tu en menys de 24 hores laborables.
+                {t.assessoramentModal.successDesc}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -231,12 +236,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   {isGeneratingPdf ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Generant PDF...</span>
+                      <span>{t.assessoramentModal.generatingPdf}</span>
                     </>
                   ) : (
                     <>
                       <FileDown className="w-4 h-4" />
-                      <span>Descarregar Resguard PDF</span>
+                      <span>{t.assessoramentModal.downloadPdf}</span>
                     </>
                   )}
                 </button>
@@ -245,7 +250,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   onClick={handleResetAndClose}
                   className="px-4 py-2.5 bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                 >
-                  Tancar
+                  {t.assessoramentModal.closeBtn}
                 </button>
               </div>
             </div>
@@ -259,13 +264,13 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Nom i Cognoms <span className="text-[#E10600]">*</span>
+                    {t.assessoramentModal.fieldName} <span className="text-[#E10600]">*</span>
                   </label>
                   <input
                     type="text"
                     name="nom"
                     required
-                    placeholder="Ex: Marc Vilalta"
+                    placeholder={t.assessoramentModal.placeholderName}
                     value={formData.nom}
                     onChange={(e) => setFormData({ ...formData, nom: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
@@ -274,13 +279,13 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Correu Electrònic <span className="text-[#E10600]">*</span>
+                    {t.assessoramentModal.fieldEmail} <span className="text-[#E10600]">*</span>
                   </label>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="pilot@escuderia.cat"
+                    placeholder={t.assessoramentModal.placeholderEmail}
                     value={formData.correu}
                     onChange={(e) => setFormData({ ...formData, correu: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
@@ -291,12 +296,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Telèfon de Contacte
+                    {t.assessoramentModal.fieldPhone}
                   </label>
                   <input
                     type="tel"
                     name="telefon"
-                    placeholder="+34 600 000 000"
+                    placeholder={t.assessoramentModal.placeholderPhone}
                     value={formData.telefon}
                     onChange={(e) => setFormData({ ...formData, telefon: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
@@ -305,12 +310,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Vehicle / Model de Ral·li
+                    {t.assessoramentModal.fieldVehicle}
                   </label>
                   <input
                     type="text"
                     name="vehicle"
-                    placeholder="Ex: Peugeot 208 Rally4 / GR Yaris"
+                    placeholder={t.assessoramentModal.placeholderVehicle}
                     value={formData.vehicle}
                     onChange={(e) => setFormData({ ...formData, vehicle: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
@@ -321,7 +326,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Categoria / Disciplina
+                    {t.assessoramentModal.fieldDiscipline}
                   </label>
                   <select
                     name="disciplina"
@@ -329,19 +334,17 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     onChange={(e) => setFormData({ ...formData, disciplina: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                   >
-                    <option value="Rally2">Rally2 / R5 (FIA WRC2)</option>
-                    <option value="Rally4">Rally4 (Campionat de Catalunya / ERC)</option>
-                    <option value="Rally5">Rally5 (Copes de Promoció)</option>
-                    <option value="Grup N / A">Grup N / Grup A / N5</option>
-                    <option value="Historics">Històrics Pre-90 / Pre-2000</option>
-                    <option value="Regularitat">Regularitat Sport</option>
-                    <option value="Altres">Muntanya / Circuits / Altres</option>
+                    {t.assessoramentModal.disciplines.map((d) => (
+                      <option key={d.value} value={d.value}>
+                        {d.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                    Àrea d'Assessorament
+                    {t.assessoramentModal.fieldArea}
                   </label>
                   <select
                     name="areaAssessorament"
@@ -349,25 +352,24 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                     onChange={(e) => setFormData({ ...formData, area: e.target.value })}
                     className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3 py-2.5 text-xs text-[#111215] focus:outline-none transition-colors"
                   >
-                    <option value="Preparació Integral / Xassís">Preparació Integral / Xassís</option>
-                    <option value="Suspensions i Geometries">Suspensions i Geometries</option>
-                    <option value="Reprogramació ECU i Banc 4x4">Reprogramació ECU i Banc 4x4</option>
-                    <option value="Homologació FIA i Verificacions">Homologació FIA i Verificacions</option>
-                    <option value="Selecció Gamma Accessible vs Pro">Selecció Gamma Accessible vs Pro</option>
-                    <option value="Arcs de Seguretat Annex J">Arcs de Seguretat Annex J</option>
+                    {t.assessoramentModal.areas.map((a) => (
+                      <option key={a.value} value={a.value}>
+                        {a.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-[#111215] uppercase tracking-wider mb-1.5">
-                  Què vols millorar o consultar? <span className="text-[#E10600]">*</span>
+                  {t.assessoramentModal.fieldMessage} <span className="text-[#E10600]">*</span>
                 </label>
                 <textarea
                   name="consultaAssessorament"
                   required
                   rows={4}
-                  placeholder="Explica'ns el teu objectiu, pressupost aproximat, tipus de superfície (asfalt/terra) o quins dubtes tècnics tens..."
+                  placeholder={t.assessoramentModal.placeholderMessage}
                   value={formData.missatge}
                   onChange={(e) => setFormData({ ...formData, missatge: e.target.value })}
                   className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl p-3.5 text-xs text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors resize-y"
@@ -384,7 +386,7 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p className="text-[11px] text-[#4B5563] flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
-                  <span>Resposta directa d'un enginyer de ral·lis.</span>
+                  <span>{t.assessoramentModal.engineerNote}</span>
                 </p>
                 <button
                   type="submit"
@@ -394,12 +396,12 @@ export const AssessoramentModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Enviant...</span>
+                      <span>{t.assessoramentModal.submittingBtn}</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Sol·licitar Assessorament</span>
+                      <span>{t.assessoramentModal.submitBtn}</span>
                     </>
                   )}
                 </button>

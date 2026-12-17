@@ -1,20 +1,18 @@
 import React, { useState } from 'react';
 import { 
   FileText, 
-  Calendar, 
   Clock, 
-  User, 
   ArrowRight, 
   ShieldAlert, 
   X, 
-  Tag, 
-  ExternalLink,
   BookOpen
 } from 'lucide-react';
-import { BLOG_POSTS, BlogPost } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const BlogSection: React.FC = () => {
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const { t } = useLanguage();
+  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const selectedPost = t.blog.posts.find((p) => p.id === selectedPostId) ?? null;
 
   return (
     <section id="blog" className="py-20 bg-[#F4F5F7] text-[#111215] relative scroll-mt-20 border-b border-[#CBD2DC]">
@@ -28,26 +26,26 @@ export const BlogSection: React.FC = () => {
                 <BookOpen className="w-4 h-4" />
               </span>
               <span className="text-xs font-bold uppercase tracking-wider text-[#B45309] font-mono">
-                Actualitat & Reglamentació FIA
+                {t.blog.eyebrow}
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#111215] uppercase">
-              Blog Tècnic del Preparador
+              {t.blog.title}
             </h2>
             <p className="text-[#4B5563] text-sm sm:text-base max-w-2xl mt-2">
-              Anàlisis rigorosos dels darrers canvis normatius de la FIA, guies de construcció de vehicles de ral·li i recomanacions de manteniment preventiu de seguretat.
+              {t.blog.subtitle}
             </p>
           </div>
           
           <div className="text-xs text-[#111215] bg-[#E4E7EC] border border-[#CBD2DC] px-3.5 py-2 rounded-xl flex items-center gap-2 shrink-0">
             <ShieldAlert className="w-4 h-4 text-[#E10600]" />
-            <span>Butlletins Tècnics Homologats 2026</span>
+            <span>{t.blog.badge2026}</span>
           </div>
         </div>
 
         {/* 3 Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {BLOG_POSTS.map((post) => (
+          {t.blog.posts.map((post) => (
             <article
               key={post.id}
               className="bg-[#E4E7EC] rounded-2xl border border-[#CBD2DC] transition-colors duration-200 flex flex-col justify-between overflow-hidden group"
@@ -81,15 +79,15 @@ export const BlogSection: React.FC = () => {
 
               <div className="px-6 py-4 bg-[#F4F5F7] border-t border-[#CBD2DC] flex items-center justify-between">
                 <div className="text-xs">
-                  <span className="text-[#111215] font-medium block">{post.author.name}</span>
+                  <span className="text-[#111215] font-medium block">{post.authorName}</span>
                   <span className="text-[#4B5563] text-[10px]">{post.date}</span>
                 </div>
 
                 <button
-                  onClick={() => setSelectedPost(post)}
+                  onClick={() => setSelectedPostId(post.id)}
                   className="px-3 py-1.5 rounded-lg bg-[#E4E7EC] hover:bg-[#E10600] text-[#111215] hover:text-[#FFFFFF] border border-[#CBD2DC] hover:border-[#E10600] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <span>Llegir article</span>
+                  <span>{t.blog.readArticle}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -114,13 +112,13 @@ export const BlogSection: React.FC = () => {
                     {selectedPost.title}
                   </h3>
                   <p className="text-xs text-[#B45309] font-semibold mt-1">
-                    Autor: {selectedPost.author.name} ({selectedPost.author.role})
+                    {t.blog.authorPrefix} {selectedPost.authorName} ({selectedPost.authorRole})
                   </p>
                 </div>
                 <button
-                  onClick={() => setSelectedPost(null)}
+                  onClick={() => setSelectedPostId(null)}
                   className="p-2 text-[#4B5563] hover:text-[#111215] rounded-lg hover:bg-[#D5DAE2] cursor-pointer"
-                  aria-label="Tancar article"
+                  aria-label={t.blog.closeArticleAria}
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -130,7 +128,7 @@ export const BlogSection: React.FC = () => {
                 {selectedPost.fiaDocRef && (
                   <div className="p-3 bg-[#E4E7EC] border border-[#CBD2DC] rounded-xl text-[#111215] text-xs flex items-center gap-2">
                     <FileText className="w-4 h-4 text-[#B45309] shrink-0" />
-                    <span>Document de Referència Oficial: <strong>{selectedPost.fiaDocRef}</strong></span>
+                    <span>{t.blog.officialRefLabel} <strong>{selectedPost.fiaDocRef}</strong></span>
                   </div>
                 )}
 
@@ -143,13 +141,13 @@ export const BlogSection: React.FC = () => {
 
               <div className="px-6 py-4 bg-[#E4E7EC] border-t border-[#CBD2DC] flex justify-between items-center">
                 <span className="text-xs text-[#4B5563]">
-                  Publicat pel Departament Tècnic de PreparadorsEsportius S.A.
+                  {t.blog.publishedBy}
                 </span>
                 <button
-                  onClick={() => setSelectedPost(null)}
+                  onClick={() => setSelectedPostId(null)}
                   className="px-4 py-2 text-xs font-semibold text-[#FFFFFF] bg-[#E10600] hover:bg-[#C40500] rounded-lg transition-colors cursor-pointer"
                 >
-                  Tancar lectura
+                  {t.blog.closeReading}
                 </button>
               </div>
             </div>

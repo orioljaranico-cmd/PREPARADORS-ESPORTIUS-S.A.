@@ -7,6 +7,8 @@ import {
   ChevronRight,
   Wrench
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LanguageSelector } from './LanguageSelector';
 
 interface Props {
   activeSection: string;
@@ -23,6 +25,7 @@ export const Navbar: React.FC<Props> = ({
   onOpenCart,
   onOpenAssessorament
 }) => {
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -35,11 +38,11 @@ export const Navbar: React.FC<Props> = ({
   }, []);
 
   const navLinks = [
-    { id: 'inici', label: 'Inici', path: '/inici' },
-    { id: 'cataleg', label: 'Catàleg', path: '/cataleg' },
-    { id: 'quisom', label: 'Qui Som', path: '/quisom' },
-    { id: 'blog', label: 'Blog', path: '/blog' },
-    { id: 'contacte', label: 'Contacte', path: '/contacte' },
+    { id: 'inici', label: t.navbar.links.inici, path: '/inici' },
+    { id: 'cataleg', label: t.navbar.links.cataleg, path: '/cataleg' },
+    { id: 'quisom', label: t.navbar.links.quisom, path: '/quisom' },
+    { id: 'blog', label: t.navbar.links.blog, path: '/blog' },
+    { id: 'contacte', label: t.navbar.links.contacte, path: '/contacte' },
   ];
 
   const handleLinkClick = (id: string) => {
@@ -56,7 +59,7 @@ export const Navbar: React.FC<Props> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-5 min-h-[68px] sm:min-h-[84px] xl:min-h-[96px] py-1.5">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-3 xl:gap-4 min-h-[68px] sm:min-h-[84px] xl:min-h-[96px] py-1.5">
           
           {/* Logo & Corporate Name */}
           <a
@@ -86,7 +89,7 @@ export const Navbar: React.FC<Props> = ({
                 </span>
               </div>
               <div className="hidden md:flex lg:hidden xl:flex items-center text-[10px] xl:text-[11px] font-medium text-[#4B5563] mt-0.5 whitespace-nowrap">
-                <span>Homologacions FIA & Reprogramacions ECU</span>
+                <span>{t.navbar.subtitle}</span>
               </div>
             </div>
           </a>
@@ -103,7 +106,7 @@ export const Navbar: React.FC<Props> = ({
                     e.preventDefault();
                     handleLinkClick(link.id);
                   }}
-                  className={`px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer relative whitespace-nowrap shrink-0 ${
+                  className={`px-2 xl:px-2.5 py-2 text-[13px] xl:text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer relative whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-[#111215] bg-[#E4E7EC] font-bold'
                       : 'text-[#4B5563] hover:text-[#111215] hover:bg-[#F4F5F7]'
@@ -115,25 +118,25 @@ export const Navbar: React.FC<Props> = ({
             })}
           </nav>
 
-          {/* Action Tools: Unified Quote Cart, CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Action Tools: Assessorament CTA, Cart, Language Selector & Mobile Menu Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               {/* Quick Assessorament Tècnic CTA (Tablet md+ & Desktop) */}
               <button
                 onClick={onOpenAssessorament}
-                className="hidden md:inline-flex h-10 px-3 xl:px-3.5 rounded-md bg-[#E10600] hover:bg-[#C40500] border border-transparent text-[#FFFFFF] text-xs font-bold uppercase tracking-wider items-center justify-center gap-2 transition-colors cursor-pointer group whitespace-nowrap"
+                className="hidden md:inline-flex h-10 px-2.5 xl:px-3.5 rounded-md bg-[#E10600] hover:bg-[#C40500] border border-transparent text-[#FFFFFF] text-xs font-bold uppercase tracking-wider items-center justify-center gap-2 transition-colors cursor-pointer group whitespace-nowrap"
               >
                 <Wrench className="w-4 h-4 text-[#FFFFFF] group-hover:rotate-12 transition-transform shrink-0" />
-                <span className="hidden xl:inline">Assessorament Tècnic</span>
-                <span className="inline xl:hidden">Assessorament</span>
+                <span className="hidden xl:inline">{t.navbar.assessoramentFull}</span>
+                <span className="inline xl:hidden">{t.navbar.assessoramentShort}</span>
               </button>
 
               {/* FIA Quote Cart Button */}
               <button
                 onClick={onOpenCart}
-                className="relative h-10 px-3 xl:px-3.5 rounded-md bg-[#E4E7EC] hover:bg-[#D5DAE2] border border-[#CBD2DC] text-[#111215] transition-colors cursor-pointer inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap"
-                title="Veure Cistella"
-                aria-label="Cistella de productes FIA"
+                className="relative h-10 px-2.5 sm:px-3 xl:px-3.5 rounded-md bg-[#E4E7EC] hover:bg-[#D5DAE2] border border-[#CBD2DC] text-[#111215] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap"
+                title={t.navbar.cartTitle}
+                aria-label={t.navbar.cartAria}
               >
                 <div className="relative shrink-0">
                   <ShoppingBag className="w-4 h-4 text-[#B45309]" />
@@ -143,15 +146,18 @@ export const Navbar: React.FC<Props> = ({
                     </span>
                   )}
                 </div>
-                <span>Cistella</span>
+                <span className="hidden sm:inline">{t.navbar.cart}</span>
               </button>
+
+              {/* Compact Language Selector Tab (Flag + Language Name) */}
+              <LanguageSelector />
             </div>
 
             {/* Mobile/Tablet Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden h-10 w-10 flex items-center justify-center rounded-md bg-[#E4E7EC] hover:bg-[#D5DAE2] border border-[#CBD2DC] text-[#111215] shrink-0 cursor-pointer"
-              aria-label="Menú de navegació"
+              aria-label={t.navbar.menuAria}
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-[#E10600]" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -195,11 +201,11 @@ export const Navbar: React.FC<Props> = ({
               className="w-full py-3 rounded-lg bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider text-center flex items-center justify-center gap-2 cursor-pointer"
             >
               <Wrench className="w-4 h-4" />
-              Assessorament Tècnic
+              {t.navbar.assessoramentFull}
             </button>
             <div className="flex items-center justify-center gap-2 text-xs text-[#4B5563] pt-1">
               <PhoneCall className="w-3.5 h-3.5 text-[#B45309]" />
-              <span>Urgències de Ral·li: +34 670 123 456</span>
+              <span>{t.navbar.emergencyLine}</span>
             </div>
           </div>
         </div>

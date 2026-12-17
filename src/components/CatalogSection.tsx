@@ -17,6 +17,7 @@ import {
   RotateCcw,
   FileDown,
   Loader2,
+  ZoomIn,
 } from 'lucide-react';
 import {
   ALL_PRODUCTS,
@@ -28,6 +29,9 @@ import {
   ProductItem,
 } from '../data/mockData';
 import { generateProductPdf } from '../utils/pdfGenerator';
+import { ProductImageLightbox } from './ProductImageLightbox';
+import { useLanguage } from '../i18n/LanguageContext';
+import { translateProduct } from '../i18n/translateProduct';
 
 const UNIVERSAL_CATEGORIES = new Set<CategoryId>(UNIVERSAL_CATEGORY_IDS);
 
@@ -45,7 +49,7 @@ interface Props {
   onConsultEngineer: () => void;
 }
 
-const ITEMS_PER_PAGE = 24; // 12 parells (Opció Accessible + Opció Pro) per pàgina = 1 cotxe complet en 1 pàgina
+const ITEMS_PER_PAGE = 24;
 
 export const CatalogSection: React.FC<Props> = ({
   onOpenSpecsModal,
@@ -53,11 +57,44 @@ export const CatalogSection: React.FC<Props> = ({
   cartProductIds,
   onConsultEngineer,
 }) => {
+  const { lang, t } = useLanguage();
+  const numberLocale = lang === 'en' ? 'en-GB' : lang === 'fr' ? 'fr-FR' : lang === 'es' ? 'es-ES' : 'ca-ES';
+
   const [selectedCategory, setSelectedCategory] = useState<'tots' | CategoryId>('tots');
   const [selectedVehicle, setSelectedVehicle] = useState<'tots' | VehicleId>('tots');
   const [tierFilter, setTierFilter] = useState<'tots' | 'estandar' | 'pro'>('tots');
   const [streetLegalFilter, setStreetLegalFilter] = useState<'tots' | 'street' | 'race'>('tots');
   const [downloadingPdfId, setDownloadingPdfId] = useState<string | null>(null);
+  const [zoomedProduct, setZoomedProduct] = useState<ProductItem | null>(null);
+
+  const localizedProducts = useMemo(
+    () => ALL_PRODUCTS.map((p) => translateProduct(p, lang)),
+    [lang]
+  );
+
+  const localizedCategories = useMemo(
+    () =>
+      CATALOG_CATEGORIES.map((cat) => ({
+        ...cat,
+        label: t.catalog.categories[cat.id]?.label ?? cat.label,
+        shortDesc: t.catalog.categories[cat.id]?.shortDesc ?? cat.shortDesc,
+      })),
+    [t]
+  );
+
+  const localizedVehicles = useMemo(
+    () =>
+      RALLY_VEHICLES.map((v) =>
+        v.id === 'universal'
+          ? {
+              ...v,
+              name: t.catalog.universalVehicle.name,
+              era: t.catalog.universalVehicle.era,
+            }
+          : v
+      ),
+    [t]
+  );
 
   const handleDownloadProductPdf = async (product: ProductItem) => {
     if (downloadingPdfId) return;
@@ -100,7 +137,7 @@ export const CatalogSection: React.FC<Props> = ({
   // Map each pairId -> [cheaperPrice, proPrice] to display real price differential cleanly
   const pairPriceRangeMap = useMemo(() => {
     const map = new Map<string, { min: number; max: number }>();
-    for (const p of ALL_PRODUCTS) {
+    for (const p of localizedProducts) {
       const curr = map.get(p.pairId);
       if (!curr) {
         map.set(p.pairId, { min: p.priceEstimate, max: p.priceEstimate });
@@ -112,7 +149,7 @@ export const CatalogSection: React.FC<Props> = ({
       }
     }
     return map;
-  }, []);
+  }, [localizedProducts]);
 
   const isUniversalCategorySelected =
     selectedCategory !== 'tots' && UNIVERSAL_CATEGORIES.has(selectedCategory);
@@ -120,9 +157,9 @@ export const CatalogSection: React.FC<Props> = ({
   // Category counts respecting active filters (except category itself)
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { tots: 0 };
-    for (const cat of CATALOG_CATEGORIES) counts[cat.id] = 0;
+    for (const cat of localizedCategories) counts[cat.id] = 0;
 
-    for (const p of ALL_PRODUCTS) {
+    for (const p of localizedProducts) {
       const isUnivCat = UNIVERSAL_CATEGORIES.has(p.category);
       const matchesVehicle = selectedVehicle === 'tots' || p.vehicleIds.includes(selectedVehicle);
       const matchesTier = tierFilter === 'tots' || p.tier === tierFilter;
@@ -135,19 +172,18 @@ export const CatalogSection: React.FC<Props> = ({
       if (matchesVehicle) {
         counts.tots += 1;
       }
-      // Universal categories do not depend on a specific vehicle, so keep their full count accessible
       if (matchesVehicle || isUnivCat) {
         counts[p.category] = (counts[p.category] || 0) + 1;
       }
     }
     return counts;
-  }, [selectedVehicle, tierFilter, streetLegalFilter]);
+  }, [localizedProducts, localizedCategories, selectedVehicle, tierFilter, streetLegalFilter]);
 
-  // Filtered & sorted list (default keeps Estàndard + Pro pairs side-by-side per vehicle & category)
+  // Filtered & sorted list
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    const filtered = ALL_PRODUCTS.filter((p) => {
+    const filtered = localizedProducts.filter((p) => {
       if (selectedCategory !== 'tots' && p.category !== selectedCategory) return false;
       if (
         selectedVehicle !== 'tots' &&
@@ -188,12 +224,11 @@ export const CatalogSection: React.FC<Props> = ({
       return [...filtered].sort((a, b) => b.priceEstimate - a.priceEstimate);
     }
     if (sortBy === 'name-asc') {
-      return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'ca'));
+      return [...filtered].sort((a, b) => a.name.localeCompare(b.name, lang));
     }
 
-    // Default: keep pairId together (accessible first, pro second)
-    const catOrder = new Map(CATALOG_CATEGORIES.map((c, idx) => [c.id, idx]));
-    const vehOrder = new Map(RALLY_VEHICLES.map((v, idx) => [v.id, idx]));
+    const catOrder = new Map(localizedCategories.map((c, idx) => [c.id, idx]));
+    const vehOrder = new Map(localizedVehicles.map((v, idx) => [v.id, idx]));
     return [...filtered].sort((a, b) => {
       const va = vehOrder.get(a.vehicleIds[0]) ?? 99;
       const vb = vehOrder.get(b.vehicleIds[0]) ?? 99;
@@ -207,6 +242,9 @@ export const CatalogSection: React.FC<Props> = ({
       return a.tier === b.tier ? a.priceEstimate - b.priceEstimate : a.tier === 'estandar' ? -1 : 1;
     });
   }, [
+    localizedProducts,
+    localizedCategories,
+    localizedVehicles,
     selectedCategory,
     selectedVehicle,
     isUniversalCategorySelected,
@@ -214,6 +252,7 @@ export const CatalogSection: React.FC<Props> = ({
     streetLegalFilter,
     searchQuery,
     sortBy,
+    lang,
   ]);
 
   useEffect(() => {
@@ -270,12 +309,12 @@ export const CatalogSection: React.FC<Props> = ({
   const selectedVehicleObj =
     selectedVehicle === 'tots'
       ? null
-      : RALLY_VEHICLES.find((v) => v.id === selectedVehicle) ?? null;
+      : localizedVehicles.find((v) => v.id === selectedVehicle) ?? null;
 
   const selectedCategoryObj =
     selectedCategory === 'tots'
       ? null
-      : CATALOG_CATEGORIES.find((c) => c.id === selectedCategory) ?? null;
+      : localizedCategories.find((c) => c.id === selectedCategory) ?? null;
 
   return (
     <section id="cataleg" className="relative py-14 lg:py-20 bg-[#F4F5F7] text-[#111215] border-b border-[#CBD2DC]">
@@ -284,22 +323,22 @@ export const CatalogSection: React.FC<Props> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#CBD2DC]">
           <div className="space-y-2 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309] font-mono">
-              Catàleg Tècnic Oficial · {ALL_PRODUCTS.length} Referències ({RALLY_VEHICLES.length - 1} models de cotxe + Equipament Universal FIA)
+              {t.catalog.eyebrowPrefix} {localizedProducts.length} ({localizedVehicles.length - 1} {t.catalog.eyebrowSuffix}
             </p>
             <h2 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#111215] uppercase">
-              Catàleg Comparatiu de Ral·li & Competició
+              {t.catalog.title}
             </h2>
             <p className="text-[#4B5563] text-sm sm:text-base leading-relaxed">
-              Disposem de <strong className="text-[#111215]">2 opcions reals de mercat</strong> per apartat: una alternativa <strong className="text-[#B45309]">Accessible / Clubman</strong> i una alternativa <strong className="text-[#E10600]">Pro / Competició Top</strong>. Les peces mecàniques s’adapten a cada vehicle, mentre que l’equipament de pilot i extinció (monos, sabates, guants, cascs i extintors) és <strong className="text-[#111215]">universal FIA</strong>.
+              {t.catalog.subtitlePart1} <strong className="text-[#111215]">{t.catalog.subtitleStrong1}</strong> {t.catalog.subtitlePart2} <strong className="text-[#B45309]">{t.catalog.subtitleStrong2}</strong> {t.catalog.subtitlePart3} <strong className="text-[#E10600]">{t.catalog.subtitleStrong3}</strong>{t.catalog.subtitlePart4} <strong className="text-[#111215]">{t.catalog.subtitleStrong4}</strong>.
             </p>
           </div>
 
           <div className="flex items-center gap-3 text-xs text-[#4B5563] shrink-0 font-mono tabular-nums">
-            <span>{RALLY_VEHICLES.length - 1} cotxes + Universal FIA</span>
+            <span>{localizedVehicles.length - 1} {t.catalog.carsPlusUniversal}</span>
             <span aria-hidden="true">·</span>
-            <span>2 opcions/apartat</span>
+            <span>{t.catalog.twoOptionsPerSection}</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#111215] font-bold">{ALL_PRODUCTS.length} productes</span>
+            <span className="text-[#111215] font-bold">{localizedProducts.length} {t.catalog.productsCountSuffix}</span>
           </div>
         </div>
 
@@ -311,20 +350,20 @@ export const CatalogSection: React.FC<Props> = ({
               <Search className="w-4 h-4 text-[#4B5563] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Cercar producte, marca (Sparco, Öhlins, Braid...), cotxe o norma FIA..."
+                placeholder={t.catalog.searchPlaceholder}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-[#111215] placeholder-[#6B7280] focus:outline-none transition-colors"
               />
             </div>
 
-            {/* Tier filter: Both (Comparison), Accessible, Pro */}
+            {/* Tier filter */}
             <div className="lg:col-span-4 flex items-center bg-[#F4F5F7] p-1 rounded-xl border border-[#CBD2DC]">
               {(
                 [
-                  { id: 'tots', label: '2 Opcions (Comparar)' },
-                  { id: 'estandar', label: 'Accessible' },
-                  { id: 'pro', label: 'Pro Top' },
+                  { id: 'tots', label: t.catalog.tierTabs.tots },
+                  { id: 'estandar', label: t.catalog.tierTabs.estandar },
+                  { id: 'pro', label: t.catalog.tierTabs.pro },
                 ] as const
               ).map((tab) => (
                 <button
@@ -350,13 +389,13 @@ export const CatalogSection: React.FC<Props> = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                aria-label="Ordenar productes"
+                aria-label={t.catalog.sortAria}
                 className="w-full bg-[#FFFFFF] border border-[#CBD2DC] focus:border-[#E10600] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#111215] focus:outline-none cursor-pointer"
               >
-                <option value="default">Ordenar: Parelles (Accessible vs Pro)</option>
-                <option value="price-asc">Preu: De menor a major</option>
-                <option value="price-desc">Preu: De major a menor</option>
-                <option value="name-asc">Nom alfabètic (A-Z)</option>
+                <option value="default">{t.catalog.sortOptions.default}</option>
+                <option value="price-asc">{t.catalog.sortOptions.priceAsc}</option>
+                <option value="price-desc">{t.catalog.sortOptions.priceDesc}</option>
+                <option value="name-asc">{t.catalog.sortOptions.nameAsc}</option>
               </select>
             </div>
           </div>
@@ -383,19 +422,19 @@ export const CatalogSection: React.FC<Props> = ({
                     <Layers className="w-4 h-4 text-[#B45309] shrink-0" />
                     <div className="min-w-0">
                       <span className="block text-[10px] font-mono uppercase tracking-wider text-[#4B5563]">
-                        Tipus de producte
+                        {t.catalog.productTypeLabel}
                       </span>
                       <span className="block text-xs sm:text-sm font-bold text-[#111215] truncate">
                         {selectedCategoryObj
                           ? `${selectedCategoryObj.label} (${categoryCounts[selectedCategoryObj.id] || 0})`
-                          : `Tots els apartats (${categoryCounts.tots})`}
+                          : `${t.catalog.allSectionsLabel} (${categoryCounts.tots})`}
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {selectedCategoryObj && UNIVERSAL_CATEGORIES.has(selectedCategoryObj.id) && (
                       <span className="hidden sm:inline text-[11px] font-mono text-[#B45309] font-semibold">
-                        Universal FIA
+                        {t.catalog.universalFiaBadge}
                       </span>
                     )}
                     <ChevronDown
@@ -409,7 +448,7 @@ export const CatalogSection: React.FC<Props> = ({
                 {openDropdown === 'category' && (
                   <div
                     role="listbox"
-                    aria-label="Seleccionar tipus de producte"
+                    aria-label={t.catalog.selectCategoryAria}
                     className="absolute left-0 right-0 top-full mt-2 z-30 bg-[#FFFFFF] border border-[#CBD2DC] rounded-xl shadow-xl max-h-80 overflow-y-auto divide-y divide-[#E4E7EC]"
                   >
                     <button
@@ -426,12 +465,12 @@ export const CatalogSection: React.FC<Props> = ({
                           : 'text-[#111215] hover:bg-[#F4F5F7]'
                       }`}
                     >
-                      <span>Tots els apartats</span>
+                      <span>{t.catalog.allSectionsLabel}</span>
                       <span className="font-mono tabular-nums text-[11px]">
                         {categoryCounts.tots}
                       </span>
                     </button>
-                    {CATALOG_CATEGORIES.map((cat) => {
+                    {localizedCategories.map((cat) => {
                       const isUniv = UNIVERSAL_CATEGORIES.has(cat.id);
                       const isSelected = selectedCategory === cat.id;
                       return (
@@ -458,7 +497,7 @@ export const CatalogSection: React.FC<Props> = ({
                                   isSelected ? 'text-[#FFD100]' : 'text-[#B45309]'
                                 }`}
                               >
-                                Universal FIA · No depèn del cotxe
+                                {t.catalog.universalFiaNoCar}
                               </span>
                             )}
                           </div>
@@ -494,12 +533,12 @@ export const CatalogSection: React.FC<Props> = ({
                     <Car className="w-4 h-4 text-[#E10600] shrink-0" />
                     <div className="min-w-0">
                       <span className="block text-[10px] font-mono uppercase tracking-wider text-[#4B5563]">
-                        Vehicle
+                        {t.catalog.vehicleLabel}
                       </span>
                       <span className="block text-xs sm:text-sm font-bold text-[#111215] truncate">
                         {selectedVehicleObj
                           ? selectedVehicleObj.name
-                          : `Tots els cotxes i universal (${ALL_PRODUCTS.length})`}
+                          : `${t.catalog.allCarsAndUniversal} (${localizedProducts.length})`}
                       </span>
                     </div>
                   </div>
@@ -520,7 +559,7 @@ export const CatalogSection: React.FC<Props> = ({
                 {openDropdown === 'vehicle' && (
                   <div
                     role="listbox"
-                    aria-label="Seleccionar vehicle"
+                    aria-label={t.catalog.selectVehicleAria}
                     className="absolute left-0 right-0 top-full mt-2 z-30 bg-[#FFFFFF] border border-[#CBD2DC] rounded-xl shadow-xl max-h-80 overflow-y-auto divide-y divide-[#E4E7EC]"
                   >
                     <button
@@ -537,12 +576,12 @@ export const CatalogSection: React.FC<Props> = ({
                           : 'text-[#111215] hover:bg-[#F4F5F7]'
                       }`}
                     >
-                      <span>Tots els cotxes i universal</span>
+                      <span>{t.catalog.allCarsAndUniversal}</span>
                       <span className="font-mono tabular-nums text-[11px]">
-                        {ALL_PRODUCTS.length}
+                        {localizedProducts.length}
                       </span>
                     </button>
-                    {RALLY_VEHICLES.map((v) => {
+                    {localizedVehicles.map((v) => {
                       const isSelected = selectedVehicle === v.id;
                       return (
                         <button
@@ -584,9 +623,9 @@ export const CatalogSection: React.FC<Props> = ({
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 {(
                   [
-                    { id: 'tots', label: 'Tots els usos' },
-                    { id: 'street', label: 'Homologat Carrer' },
-                    { id: 'race', label: 'Només Competició' },
+                    { id: 'tots', label: t.catalog.streetFilters.tots },
+                    { id: 'street', label: t.catalog.streetFilters.street },
+                    { id: 'race', label: t.catalog.streetFilters.race },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -610,7 +649,7 @@ export const CatalogSection: React.FC<Props> = ({
 
               {selectedVehicle !== 'tots' && selectedVehicle !== 'universal' && (
                 <p className="text-[11px] text-[#4B5563]">
-                  Monos, Sabates/Guants, Cascs/HANS i Extinció són universals i es poden triar al desplegable de tipus de producte.
+                  {t.catalog.universalHint}
                 </p>
               )}
             </div>
@@ -625,11 +664,15 @@ export const CatalogSection: React.FC<Props> = ({
           <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#4B5563]">
             <span className="font-mono tabular-nums">
               {filteredProducts.length === 0 ? (
-                '0 resultats trobats'
+                t.catalog.noResults
               ) : (
                 <>
-                  Mostrant <strong className="text-[#111215]">{startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredProducts.length)}</strong> de{' '}
-                  <strong className="text-[#111215]">{filteredProducts.length}</strong> productes
+                  {t.catalog.showingWord}{' '}
+                  <strong className="text-[#111215]">
+                    {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredProducts.length)}
+                  </strong>{' '}
+                  {t.catalog.ofWord} <strong className="text-[#111215]">{filteredProducts.length}</strong>{' '}
+                  {t.catalog.productsWord}
                 </>
               )}
             </span>
@@ -640,7 +683,7 @@ export const CatalogSection: React.FC<Props> = ({
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#E4E7EC] hover:bg-[#D5DAE2] border border-[#CBD2DC] text-xs text-[#111215] cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-[#B45309]" />
-                <span>Restablir filtres</span>
+                <span>{t.catalog.resetFilters}</span>
               </button>
             )}
           </div>
@@ -651,18 +694,18 @@ export const CatalogSection: React.FC<Props> = ({
                 onClick={() => handlePageChange(Math.max(1, safePage - 1))}
                 disabled={safePage === 1}
                 className="p-2 rounded-lg bg-[#E4E7EC] border border-[#CBD2DC] text-[#111215] hover:bg-[#D5DAE2] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                aria-label="Pàgina anterior"
+                aria-label={t.catalog.prevPageAria}
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <span className="px-2.5 font-mono tabular-nums text-[#111215]">
-                Pàg. {safePage} / {totalPages}
+                {t.catalog.pageShort} {safePage} / {totalPages}
               </span>
               <button
                 onClick={() => handlePageChange(Math.min(totalPages, safePage + 1))}
                 disabled={safePage === totalPages}
                 className="p-2 rounded-lg bg-[#E4E7EC] border border-[#CBD2DC] text-[#111215] hover:bg-[#D5DAE2] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-                aria-label="Pàgina següent"
+                aria-label={t.catalog.nextPageAria}
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -675,7 +718,7 @@ export const CatalogSection: React.FC<Props> = ({
           <div className="mt-6 p-4 rounded-xl bg-[#E4E7EC] border border-[#CBD2DC] flex items-start sm:items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5 sm:mt-0" />
             <p className="text-xs sm:text-sm text-[#111215]">
-              <strong>Equipament Universal FIA:</strong> Aquest apartat (Monos, Sabates i Guants, Cascs/HANS o Extinció) no depèn del model de cotxe i és compatible amb qualsevol vehicle de competició.
+              <strong>{t.catalog.universalBannerTitle}</strong> {t.catalog.universalBannerBody}
             </p>
           </div>
         )}
@@ -693,25 +736,36 @@ export const CatalogSection: React.FC<Props> = ({
                   key={product.id}
                   className="group bg-[#E4E7EC] rounded-xl border border-[#CBD2DC] transition-transform duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col"
                 >
-                  {/* 16:10 Compact Product Photography */}
+                  {/* 16:10 Compact Product Photography (Click to zoom) */}
                   <div className="relative aspect-[16/10] w-full bg-[#FFFFFF] border-b border-[#CBD2DC] overflow-hidden">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                    <button
+                      type="button"
+                      onClick={() => setZoomedProduct(product)}
+                      className="group/img relative w-full h-full block cursor-zoom-in focus:outline-none"
+                      aria-label={`${t.technicalModal.zoomAriaPrefix} ${product.name}`}
+                      title={t.technicalModal.zoomTitle}
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-2 right-2 p-1.5 rounded bg-[#F4F5F7] border border-[#CBD2DC] text-[#111215] opacity-0 group-hover/img:opacity-100 transition-opacity shadow-sm">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
 
                     {/* Tier indicator */}
                     <div
-                      className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${
+                      className={`pointer-events-none absolute top-2 right-2 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border ${
                         product.tier === 'pro'
                           ? 'bg-[#E10600] text-[#FFFFFF] border-[#E10600]'
                           : 'bg-[#FFD100] text-[#111215] border-[#FFD100]'
                       }`}
                     >
-                      {product.tier === 'pro' ? 'Opció Pro' : 'Opció Accessible'}
+                      {product.tier === 'pro' ? t.catalog.optionPro : t.catalog.optionAccessible}
                     </div>
                   </div>
 
@@ -722,14 +776,14 @@ export const CatalogSection: React.FC<Props> = ({
                       <div className="flex items-baseline justify-between gap-1.5 pb-2 border-b border-[#CBD2DC]">
                         <div className="text-[10px] font-mono text-[#B45309] font-semibold truncate">
                           {product.tier === 'pro' && diff > 0
-                            ? `+${diff.toLocaleString('ca-ES')} € vs accessible`
+                            ? `+${diff.toLocaleString(numberLocale)} € ${t.catalog.vsAccessibleSuffix}`
                             : product.inStockParcAssistencia
-                            ? 'En estoc · Ràpid'
-                            : 'Sota comanda'}
+                            ? t.catalog.inStockFast
+                            : t.catalog.madeToOrder}
                         </div>
                         <div className="text-right shrink-0">
                           <span className="text-lg font-black font-mono tabular-nums text-[#111215]">
-                            {product.priceEstimate.toLocaleString('ca-ES')} €
+                            {product.priceEstimate.toLocaleString(numberLocale)} €
                           </span>
                         </div>
                       </div>
@@ -756,22 +810,22 @@ export const CatalogSection: React.FC<Props> = ({
                     <div className="pt-2 border-t border-[#CBD2DC] space-y-1.5 text-[11px] divide-y divide-[#CBD2DC]">
                       <div className="pt-0.5 flex items-start justify-between gap-1.5">
                         <span className="text-[#4B5563] font-medium shrink-0">
-                          {product.isUniversal ? 'Aplicació:' : 'Compatib.:'}
+                          {product.isUniversal ? t.catalog.applicationLabel : t.catalog.compatShortLabel}
                         </span>
                         <span className="text-[#111215] font-semibold text-right line-clamp-1">
-                          {product.isUniversal ? 'Universal FIA' : product.compatibility[0]}
+                          {product.isUniversal ? t.catalog.universalFiaShort : product.compatibility[0]}
                         </span>
                       </div>
 
                       <div className="pt-1.5 flex items-start justify-between gap-1.5">
-                        <span className="text-[#4B5563] font-medium shrink-0">Norma FIA:</span>
+                        <span className="text-[#4B5563] font-medium shrink-0">{t.catalog.fiaStandardLabel}</span>
                         <span className="text-[#B45309] font-mono text-[10px] font-bold text-right line-clamp-1">
                           {product.fiaStandard}
                         </span>
                       </div>
 
                       <div className="pt-1.5 flex items-start justify-between gap-1.5">
-                        <span className="text-[#4B5563] font-medium shrink-0">Ús / ITV:</span>
+                        <span className="text-[#4B5563] font-medium shrink-0">{t.catalog.streetItvShort}</span>
                         <span
                           className={`font-semibold text-right flex items-center justify-end gap-1 ${
                             product.streetLegal ? 'text-[#111215]' : 'text-[#B45309]'
@@ -783,7 +837,7 @@ export const CatalogSection: React.FC<Props> = ({
                             <AlertTriangle className="w-3 h-3 text-[#B45309] shrink-0" />
                           )}
                           <span className="line-clamp-1">
-                            {product.streetLegal ? 'Apte carrer' : 'Només competició'}
+                            {product.streetLegal ? t.catalog.streetLegalYes : t.catalog.raceOnlyLabel}
                           </span>
                         </span>
                       </div>
@@ -802,7 +856,7 @@ export const CatalogSection: React.FC<Props> = ({
                       <div className="pt-1.5 flex items-center justify-between gap-1.5">
                         <span className="text-[#4B5563] font-medium flex items-center gap-1 shrink-0">
                           <Truck className="w-3 h-3 text-[#B45309]" />
-                          <span>Env.:</span>
+                          <span>{t.catalog.shippingShort}</span>
                         </span>
                         <span className="text-[#111215] font-mono tabular-nums text-[10px] font-medium text-right truncate">
                           {product.shipping.cost} € · {product.shipping.deliveryTime}
@@ -820,7 +874,7 @@ export const CatalogSection: React.FC<Props> = ({
                           className="px-1.5 py-1.5 rounded-lg bg-[#F4F5F7] hover:bg-[#D5DAE2] text-[#111215] border border-[#CBD2DC] text-[10px] font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
                         >
                           <FileText className="w-3 h-3 text-[#B45309] shrink-0" />
-                          <span>Fitxa Tècnica</span>
+                          <span>{t.catalog.specsBtn}</span>
                         </button>
 
                         <button
@@ -832,12 +886,12 @@ export const CatalogSection: React.FC<Props> = ({
                           {downloadingPdfId === product.id ? (
                             <>
                               <Loader2 className="w-3 h-3 animate-spin shrink-0" />
-                              <span>Generant...</span>
+                              <span>{t.catalog.generatingPdf}</span>
                             </>
                           ) : (
                             <>
                               <FileDown className="w-3 h-3 shrink-0" />
-                              <span>Descarregar PDF</span>
+                              <span>{t.catalog.downloadPdfBtn}</span>
                             </>
                           )}
                         </button>
@@ -855,12 +909,12 @@ export const CatalogSection: React.FC<Props> = ({
                         {isAdded ? (
                           <>
                             <Check className="w-3.5 h-3.5 shrink-0" />
-                            <span>Afegit</span>
+                            <span>{t.catalog.addedBtn}</span>
                           </>
                         ) : (
                           <>
                             <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
-                            <span>Afegeix a la cistella</span>
+                            <span>{t.catalog.addToCartBtn}</span>
                           </>
                         )}
                       </button>
@@ -874,13 +928,13 @@ export const CatalogSection: React.FC<Props> = ({
           <div className="mt-10 text-center py-16 bg-[#E4E7EC] rounded-2xl border border-[#CBD2DC]">
             <ShieldCheck className="w-10 h-10 text-[#B45309] mx-auto mb-3" />
             <p className="text-[#111215] font-semibold">
-              No s’han trobat productes amb aquesta combinació de filtres.
+              {t.catalog.emptySearchMessage}
             </p>
             <button
               onClick={resetAllFilters}
               className="mt-4 px-4 py-2 bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-semibold rounded-lg cursor-pointer transition-colors"
             >
-              Mostrar tots els {ALL_PRODUCTS.length} productes
+              {t.catalog.showAllPrefix} {localizedProducts.length} {t.catalog.showAllSuffix}
             </button>
           </div>
         )}
@@ -894,7 +948,7 @@ export const CatalogSection: React.FC<Props> = ({
               className="px-3 py-2 rounded-lg bg-[#E4E7EC] border border-[#CBD2DC] text-xs font-medium text-[#111215] hover:bg-[#D5DAE2] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Anterior</span>
+              <span>{t.catalog.prevBtn}</span>
             </button>
 
             {pageNumbers.map((page, idx) =>
@@ -922,7 +976,7 @@ export const CatalogSection: React.FC<Props> = ({
               disabled={safePage === totalPages}
               className="px-3 py-2 rounded-lg bg-[#E4E7EC] border border-[#CBD2DC] text-xs font-medium text-[#111215] hover:bg-[#D5DAE2] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
             >
-              <span>Següent</span>
+              <span>{t.catalog.nextBtn}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -936,10 +990,10 @@ export const CatalogSection: React.FC<Props> = ({
             </div>
             <div>
               <h4 className="text-base font-bold text-[#111215] font-heading">
-                Vols combinar peces de gamma accessible i gamma pro per al teu pressupost de temporada?
+                {t.catalog.ctaTitle}
               </h4>
               <p className="text-xs sm:text-sm text-[#4B5563] max-w-2xl mt-1">
-                Els nostres enginyers t’ajuden a optimitzar on invertir (suspensions, frens, seguretat FIA 8855-2021) per a Peugeot 106/205, Audi Quattro, Escort, Subaru, Fabia RS, Peugeot 208, Hyundai i20 i Renault Clio.
+                {t.catalog.ctaDesc}
               </p>
             </div>
           </div>
@@ -947,11 +1001,16 @@ export const CatalogSection: React.FC<Props> = ({
             onClick={onConsultEngineer}
             className="px-5 py-3 rounded-xl bg-[#E10600] hover:bg-[#C40500] text-[#FFFFFF] text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <span>Consultar Enginyer</span>
+            <span>{t.catalog.ctaButton}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
+
+      <ProductImageLightbox
+        product={zoomedProduct}
+        onClose={() => setZoomedProduct(null)}
+      />
     </section>
   );
 };

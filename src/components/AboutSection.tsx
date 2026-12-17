@@ -11,53 +11,22 @@ import {
   Cpu,
   FileCheck2
 } from 'lucide-react';
-import { COMPANY_VALUES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export const AboutSection: React.FC = () => {
-  const iconMap: Record<string, React.ReactNode> = {
-    ShieldCheck: <ShieldCheck className="w-6 h-6 text-[#E10600]" />,
-    Gauge: <Gauge className="w-6 h-6 text-[#B45309]" />,
-    Wrench: <Wrench className="w-6 h-6 text-[#B45309]" />,
-    Award: <Award className="w-6 h-6 text-[#E10600]" />
-  };
+  const { t } = useLanguage();
 
-  const facilities = [
-    {
-      title: "Banc de Potència 4x4 Sincronitzat",
-      description: "Mesurador dinamomètric de corrons d'alta precisió capaç de suportar fins a 1.200 CV i 1.400 Nm de parell motor, amb simulació de càrrega dinàmica i ventilació d'alta pressió.",
-      tag: "1.200 CV · Calibració ECU"
-    },
-    {
-      title: "Departament d'Estructures & Soldadura TIG",
-      description: "Instal·lacions homologades per al conformat, doblegat per mandrí i soldadura d'arcs de seguretat en acer 25CrMo4, seguint les especificacions de l'Annex J de la FIA.",
-      tag: "25CrMo4 · Certificat Tècnic"
-    },
-    {
-      title: "Unitat Mòbil d'Assistència als Trams",
-      description: "Camions taller totalment equipats presents als parcs d'assistència dels campionats de Catalunya, S-CER i proves internacionals de ral·li, amb recanvi homologat immediat.",
-      tag: "Suport 24h a Cursa"
-    }
+  const pillarIcons: React.ReactNode[] = [
+    <ShieldCheck key="shield" className="w-6 h-6 text-[#E10600]" />,
+    <Gauge key="gauge" className="w-6 h-6 text-[#B45309]" />,
+    <Wrench key="wrench" className="w-6 h-6 text-[#B45309]" />,
+    <Award key="award" className="w-6 h-6 text-[#E10600]" />,
   ];
 
-  const team = [
-    {
-      name: "Marc Rovira",
-      role: "Enginyer Cap d'Homologacions FIA",
-      experience: "18 anys d'experiència a WRC i ERC",
-      badge: "Inspector Certificat"
-    },
-    {
-      name: "Carles Fontanals",
-      role: "Especialista en Xassís & Arcs de Seguretat",
-      experience: "Més de 300 gàbies soldades per a competició",
-      badge: "Soldador Acreditat TIG"
-    },
-    {
-      name: "Laura Soler",
-      role: "Cap de Seguretat Activa & Extinció",
-      experience: "Especialista en sistemes de gas Novec i telemetria",
-      badge: "Certificació FIA 8865"
-    }
+  const certIcons: React.ReactNode[] = [
+    <ShieldCheck key="cert-shield" className="w-3.5 h-3.5" />,
+    <Cpu key="cert-cpu" className="w-3.5 h-3.5" />,
+    <FileCheck2 key="cert-file" className="w-3.5 h-3.5" />,
   ];
 
   return (
@@ -67,10 +36,10 @@ export const AboutSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-black font-heading tracking-tight text-[#111215] uppercase">
-            Qui Som: Passió, Ciència i Seguretat al Ral·li
+            {t.about.title}
           </h2>
           <p className="text-[#4B5563] text-sm sm:text-base mt-3 leading-relaxed">
-            Fundada el 2004 al costat de les corbes del Circuit de Barcelona-Catalunya, <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong> va néixer amb un propòsit clar: apropar els estàndards de seguretat i enginyeria del WRC a tots els pilots, copilots i equips de ral·li.
+            {t.about.subtitleBefore} <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong> {t.about.subtitleAfter}
           </p>
         </div>
 
@@ -78,16 +47,16 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
           <div className="lg:col-span-6 space-y-5">
             <h3 className="text-2xl font-bold font-heading text-[#111215]">
-              T'ajudem a perfeccionar el teu cotxe de ral·li
+              {t.about.storyTitle}
             </h3>
             <p className="text-sm text-[#4B5563] leading-relaxed">
-              No som un simple distribuïdor d'accessoris. Som un equip de competició en actiu format per enginyers mecànics, preparadors de xassís i tècnics de parc d'assistència que treballem directament sobre el terreny amb tu per portar el teu vehicle al següent nivell.
+              {t.about.storyP1}
             </p>
             <p className="text-sm text-[#4B5563] leading-relaxed">
-              Analitzem el comportament real del teu cotxe en tram per ajustar-ne cada detall clau: calibratge d'electrònica i mapes al nostre banc de potència 4x4, posada a punt de suspensions i geometries per a asfalt o terra, equilibrat de pesos per roda, millora de frenada i alleugeriment estructural.
+              {t.about.storyP2}
             </p>
             <p className="text-sm text-[#4B5563] leading-relaxed">
-              A més, seleccionem i instal·lem exclusivament recanvis i equipament FIA traçable compatibles amb la teva muntura específica perquè guanyis confiança, tracció i dècimes al cronòmetre des del primer tram fins a l'arribada al parc tancat.
+              {t.about.storyP3}
             </p>
           </div>
 
@@ -96,21 +65,21 @@ export const AboutSection: React.FC = () => {
               <div className="relative">
                 <img
                   src="/assets/team_rally.jpg"
-                  alt="Aquests som nosaltres: equip de competició de ral·li de PreparadorsEsportius S.A."
+                  alt={t.about.teamPhotoTitle}
                   className="w-full h-72 sm:h-80 object-cover object-center"
                 />
               </div>
               <div className="p-4 sm:p-5 border-t border-[#CBD2DC] bg-[#E4E7EC]">
                 <div className="flex items-center gap-2 text-[#111215] font-bold text-sm">
                   <Users className="w-4 h-4 text-[#E10600] shrink-0" />
-                  <span>Aquests som nosaltres: el nostre equip de competició de ral·li</span>
+                  <span>{t.about.teamPhotoTitle}</span>
                 </div>
                 <p className="text-xs text-[#4B5563] mt-1.5 leading-relaxed">
-                  Tècnics, enginyers de pista i pilots de <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong> al parc d'assistència amb el nostre cotxe de ral·li, traslladant l'experiència directa dels trams a la preparació del teu vehicle des de Montmeló.
+                  {t.about.teamPhotoDescBefore} <strong className="text-[#111215]">PreparadorsEsportius S.A.</strong> {t.about.teamPhotoDescAfter}
                 </p>
                 <div className="flex items-center gap-1.5 text-[11px] text-[#4B5563] mt-2">
                   <MapPin className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Base Tècnica: Circuit de Barcelona-Catalunya, Montmeló</span>
+                  <span>{t.about.teamLocation}</span>
                 </div>
               </div>
             </div>
@@ -121,114 +90,57 @@ export const AboutSection: React.FC = () => {
         <div className="mb-16">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#B45309]">
-              Certificacions i Especialitats Oficials
+              {t.about.certEyebrow}
             </span>
             <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#111215] uppercase mt-1">
-              Homologació FIA, Electrònica 4x4 i Taller Certificat
+              {t.about.certHeading}
             </h3>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* 1. Rally Motorsport Homologat FIA 2026/2027 */}
-            <div className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F5F7] border border-[#CBD2DC] text-[11px] font-bold font-mono text-[#E10600]">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    RALLY MOTORSPORT · FIA 2026/2027
-                  </span>
+            {t.about.certCards.map((card, cIdx) => (
+              <div key={cIdx} className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F5F7] border border-[#CBD2DC] text-[11px] font-bold font-mono ${cIdx === 0 ? 'text-[#E10600]' : 'text-[#B45309]'}`}>
+                      {certIcons[cIdx] ?? <ShieldCheck className="w-3.5 h-3.5" />}
+                      {card.tag}
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-bold text-[#111215] font-heading">
+                    {card.title}
+                  </h4>
+                  <p className="text-xs text-[#4B5563] leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
-                <h4 className="text-lg font-bold text-[#111215] font-heading">
-                  Equipament Homologat FIA de Darrera Generació
-                </h4>
-                <p className="text-xs text-[#4B5563] leading-relaxed">
-                  Treballem exclusivament amb material certificat per a la temporada 2026/2027 sota les normatives més estrictes de seguretat passiva i activa: baquets de carboni (FIA 8855-2021 fins a 42G), arnesos de 6 punts (FIA 8853-2016) i extinció automàtica amb gas net Novec 1230 (FIA 8865-2015).
-                </p>
+                <ul className="space-y-1.5 pt-3 border-t border-[#CBD2DC] text-[11px] text-[#111215]">
+                  {card.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-1.5 pt-3 border-t border-[#CBD2DC] text-[11px] text-[#111215]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Etiqueta hologràfica i número de sèrie traçable FIA</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Vigències oficials de fins a 10 anys per a WRC, ERC i S-CER</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 2. Reprogramacions d'ECU a Banc 4x4 */}
-            <div className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F5F7] border border-[#CBD2DC] text-[11px] font-bold font-mono text-[#B45309]">
-                    <Cpu className="w-3.5 h-3.5" />
-                    REPROGRAMACIONS ECU · BANC 4X4
-                  </span>
-                </div>
-                <h4 className="text-lg font-bold text-[#111215] font-heading">
-                  Calibració Electrònica a Mida en Temps Real
-                </h4>
-                <p className="text-xs text-[#4B5563] leading-relaxed">
-                  El nostre departament d'electrònica desenvolupa cartografies personalitzades per a centraletes ECU i TCU sobre el nostre banc de potència 4x4 sincronitzat (fins a 1.200 CV), garantint màxima fiabilitat tèrmica i guany real de potència i parell motor.
-                </p>
-              </div>
-              <ul className="space-y-1.5 pt-3 border-t border-[#CBD2DC] text-[11px] text-[#111215]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Stage 1, Stage 2 i Stage 3 amb multimapa (Asfalt / Terra)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Anti-Lag System (ALS), Launch Control i gràfica abans/després</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 3. Taller Certificat Annex J FIA Art. 253 */}
-            <div className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F4F5F7] border border-[#CBD2DC] text-[11px] font-bold font-mono text-[#B45309]">
-                    <FileCheck2 className="w-3.5 h-3.5" />
-                    TALLER CERTIFICAT · ANNEX J ART. 253
-                  </span>
-                </div>
-                <h4 className="text-lg font-bold text-[#111215] font-heading">
-                  Construcció Estructural i Passaport Tècnic
-                </h4>
-                <p className="text-xs text-[#4B5563] leading-relaxed">
-                  Estem acreditats per al disseny CAD, conformat per mandrí i soldadura TIG d'arcs de seguretat multipunt en acer aeronàutic al Crom-Molibdè 25CrMo4, complint al mil·límetre els requisits de l'Article 253 de l'Annex J de la FIA.
-                </p>
-              </div>
-              <ul className="space-y-1.5 pt-3 border-t border-[#CBD2DC] text-[11px] text-[#111215]">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Dossier de soldador homologat i assajos no destructius</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                  <span>Tramitació directa de Passaport Tècnic davant FCA i RFEDA</span>
-                </li>
-              </ul>
-            </div>
+            ))}
           </div>
         </div>
 
         {/* 4 Pillars of Excellence */}
         <div className="mb-16">
           <h3 className="text-xl font-bold font-heading text-[#111215] uppercase text-center mb-8">
-            Els Quatre Pilars del Nostre Compromís Esportiu
+            {t.about.pillarsHeading}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {COMPANY_VALUES.map((item, idx) => (
+            {t.about.values.map((item, idx) => (
               <div 
                 key={idx}
                 className="p-5 rounded-2xl bg-[#E4E7EC] border border-[#CBD2DC] flex flex-col justify-between"
               >
                 <div>
                   <div className="p-3 w-fit rounded-xl bg-[#F4F5F7] border border-[#CBD2DC] mb-4">
-                    {iconMap[item.iconName] || <Award className="w-6 h-6 text-[#E10600]" />}
+                    {pillarIcons[idx] || <Award className="w-6 h-6 text-[#E10600]" />}
                   </div>
                   <h4 className="font-bold text-base text-[#111215] mb-2 font-heading">
                     {item.title}
@@ -239,7 +151,7 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#CBD2DC] flex items-center gap-1.5 text-[11px] text-[#B45309] font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Auditat anualment</span>
+                  <span>{t.about.auditedLabel}</span>
                 </div>
               </div>
             ))}
@@ -249,10 +161,10 @@ export const AboutSection: React.FC = () => {
         {/* Technical Facilities Cards */}
         <div className="mb-16">
           <h3 className="text-xl font-bold font-heading text-[#111215] uppercase text-center mb-8">
-            Instal·lacions & Equipament d'Avantguarda
+            {t.about.facilitiesHeading}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {facilities.map((fac, fIdx) => (
+            {t.about.facilities.map((fac, fIdx) => (
               <div 
                 key={fIdx}
                 className="bg-[#E4E7EC] p-6 rounded-2xl border border-[#CBD2DC] flex flex-col justify-between"
@@ -270,9 +182,9 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div className="mt-5 pt-3 border-t border-[#CBD2DC] flex items-center justify-between text-xs text-[#4B5563]">
                   <span className="flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#4B5563]" /> Disponible per equips
+                    <Layers className="w-3.5 h-3.5 text-[#4B5563]" /> {t.about.availableTeams}
                   </span>
-                  <span className="text-[#E10600] font-semibold">Reserva prèvia</span>
+                  <span className="text-[#E10600] font-semibold">{t.about.priorBooking}</span>
                 </div>
               </div>
             ))}
@@ -283,15 +195,15 @@ export const AboutSection: React.FC = () => {
         <div>
           <div className="text-center max-w-xl mx-auto mb-8">
             <h3 className="text-xl font-bold font-heading text-[#111215] uppercase">
-              Equip Tècnic Especialitzat
+              {t.about.teamHeading}
             </h3>
             <p className="text-xs text-[#4B5563] mt-1">
-              Enginyers i tècnics formats directament sota les directrius tècniques de la FIA.
+              {t.about.teamSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {team.map((member, mIdx) => (
+            {t.about.teamMembers.map((member, mIdx) => (
               <div
                 key={mIdx}
                 className="bg-[#E4E7EC] p-5 rounded-xl border border-[#CBD2DC] flex items-center gap-4"
